@@ -22,6 +22,8 @@ jobs:
         run: ruff check --select F src scripts tests
       - name: Tests (CORT-data tests skip without the dataset)
         run: python -m pytest tests -q
+      - name: Report numbers vs saved results
+        run: python scripts/check_report.py
       - name: Phantom demo, short run
         run: FAST=1 python scripts/demo.py
       - uses: actions/upload-artifact@v4

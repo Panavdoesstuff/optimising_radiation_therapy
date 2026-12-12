@@ -1,9 +1,9 @@
-import sys; sys.path.insert(0,'/Users/panavrg/optimising_radiation_therapy')
+import sys; from pathlib import Path; ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
 import numpy as np
 from src import config, problem, easy_lp, hard_dvc
 P=problem.build("prostate", config.PROSTATE_5); S=P.sets("disjoint")
 m=easy_lp.build_model(P, easy_lp.Spec())
-x0=np.load("/Users/panavrg/optimising_radiation_therapy/results/easy_solution.npz")["x"]
+x0=np.load(ROOT / "results/easy_solution.npz")["x"]
 d=P.dose(x0)
 for t,a in [(40,0.25),(40,0.20),(30,0.30),(30,0.25),(50,0.16)]:
     print(f"t={t} alpha={a}: easy frac above = {(d[S['Rectum']]>t).mean():.3f}", flush=True)

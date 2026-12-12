@@ -26,7 +26,7 @@ as `SUMMARY_v1.md`; this one adds the second optimisation round (`results/improv
 - **Check A** (all beamlets = 1): all 12 published min/mean/max doses match to ≤3×10⁻⁵.
   **Check B**: both published LPs match to 4 significant figures (`sanity_checks.csv`).
 - **`verify.py`** recomputes `d = D x` independently of the solver, checks every constraint on the
-  full grid and recomputes the objective. Every plan below passes (largest relative violation 3.2×10⁻¹⁰,
+  full grid and recomputes the objective. Every plan below passes (largest relative violation 1.2×10⁻⁹,
   tolerance 10⁻⁶; `final_comparison.csv`, `verification_summary.csv`, `improve/*/REPORT.md`).
 - 23 tests (TG119 loader tests plus synthetic tests for row generation, the MILP relaxation, the
   voxel floor and the phantom; the phantom demo `scripts/demo.py` runs the whole method without the data). `scripts/08_final_figures.py` re-verifies the four headline plans before plotting.
@@ -129,7 +129,7 @@ and do not claim a mechanism.
 ### 3d. Why the big-M MILP failed (a result, not a gap)
 
 - **What happened:** capped, on every 3rd row, the MILP ran 600–1,800 s per K, explored 0, 0 and 87
-  nodes for K = 3, 4, 5, and its bound never rose above the all-beam LP (32.67; gaps 26–46%).
+  nodes for K = 3, 4, 5, and its bound never rose above the all-beam LP (32.67; gaps 28–46%).
 - **The reason:** in the relaxation `y_b` can be fractional. Take the all-20-beam optimum and set
   `y_b = max_j x_j / x_max`: all 20 beams stay available for a total budget of only **Σ y_b = 5.34**,
   because no beam comes near `x_max`. For K ≥ 6 the relaxation is the all-beam LP; for K ≤ 5 it is

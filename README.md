@@ -52,11 +52,27 @@ big-M MILP and its relaxation, the 2° local search, the rectal limit, and indep
     pip install -r requirements.txt
     make test          # 23 tests; the 8 that need the CORT data skip without it
     make demo          # -> results/demo/REPORT.md and three figures
+    make check-report  # every number in the final report vs the saved results
 
 Without `make`: `python -m pytest tests -q` and `python scripts/demo.py`. Phantom numbers are not
 CORT numbers; they show the method working (see [`results/demo/REPORT.md`](results/demo/REPORT.md)).
 
 ![Phantom dose maps](results/demo/demo_dose_maps.png)
+
+## Report ↔ repository
+
+The final report (Milestones 1–3, 30 Nov 2026) maps onto the code like this. Every number in it is
+checked against the saved results by `scripts/check_report.py` (55 numbers, runs in CI); corrections to
+the PDF are listed in [`docs/REPORT_CORRECTIONS.md`](docs/REPORT_CORRECTIONS.md).
+
+| Milestone (report section) | Modules (`src/`) | Scripts (`scripts/`) | Main outputs (`results/`) |
+|---|---|---|---|
+| 1. Data, model, verification (§2) | `io_cort`, `problem`, `verify`, `config` | `00_inspect_data`, `01_sanity_checks`, `05_verify_all` | `sanity_checks.csv`, `verification_summary.csv` |
+| 2. Easy LP (§3) | `easy_lp` | `02_run_easy` | `easy_solution.npz`, `before_after_body_cap.csv` |
+| 3a. Beam selection (§4.1–4.5) | `hard_bao`, `bao_search`, `fine_search`, `solvers` | `03_run_hard`, `03b_enumerate`, `03d_swap_final`, `06a_*`, `06c_*`, `07a_*`, `07b_*` | `enum/`, `bao_sweep.json`, `improve/{bao18,cert18,fine,fine2}` |
+| 3b. Rectal limit (§4.6) | `hard_dvc`, `dvc_improve` | `03c_dvc_floor`, `06b_*`, `07c_*` | `dvc_floor.json`, `improve/{dvc,dvc2}` |
+| Figures, tables (§4–5) | `plots` | `04_analysis`, `08_final_figures` | `fig1`–`fig10`, `final_comparison.csv` |
+| Data-free demo and checks | `phantom` | `demo`, `check_report` | `demo/` |
 
 ## Install
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -85,6 +101,7 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 | `scripts/06a_*.py`, `06b_*.py`, `06c_*.py` | Second round: 18° grid certification and swap search (06a), rectal-limit search and voxel floor (06b), fine-angle search (06c) | hours each |
 | `scripts/07a_enumerate18.py`, `07b_*.py`, `07c_*.py` | K=4 certificate on the 18° grid (07a), fine-angle round 2 (07b), rectal limit on the good beams (07c) | hours each |
 | `scripts/demo.py` | Whole method on the synthetic phantom (no data) → `results/demo/` | ~40 s |
+| `scripts/check_report.py` | Checks the report's numbers against `results/` (no data) | <1 s |
 | `scripts/08_final_figures.py` | Re-verifies the headline plans, makes Fig 7–10 and `final_comparison.csv` | ~3 min |
 | `scripts/04_analysis.py` | Figures and tables from saved solutions | ~5 min |
 | `scripts/05_verify_all.py` | Re-verifies every saved plan on the full grid → `verification_summary.csv` | ~5 min |
