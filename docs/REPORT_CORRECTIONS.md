@@ -1,5 +1,8 @@
 # Corrections to the final report (IMRT_Final_Report.pdf, 30 November 2026)
 
+**All of these are applied in `report/main.tex` (compiled: `report/main.pdf`).** The list stays here as a
+record of what changed from the 30 November PDF.
+
 `scripts/check_report.py` checks 55 numbers from the report against the saved results in `results/`.
 54 match as printed. The changes below bring the PDF in line with the results and the current repository.
 
@@ -27,3 +30,13 @@
 
 The second row of the optional table only says why check B's error (4.3 × 10⁻⁴) is larger than check A's:
 the published LP values are printed to 4 significant figures.
+
+## Also changed in report/main.tex
+
+- Abstract: the 28.2% headline compares 6 beams with the 5-beam baseline; it now leads with the like-for-like
+  5-beam gain (20.8%) and gives 28.2% as "with six beams". Table 4's caption says the same.
+- §5: new "Computational cost" table (Table 8): size, time and outcome of each method, from
+  `results/model_summary.csv`, `results/bao_sweep.json` and the enumeration logs.
+- References: added Ehrgott et al. (2008), Romeijn et al. (2003), Bortfeld and Schlegel (1993) and
+  Huangfu and Hall (2018) where the report uses their ideas (IMRT optimisation, LP fluence model, beam
+  orientation, HiGHS).

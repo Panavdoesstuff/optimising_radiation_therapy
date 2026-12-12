@@ -1,7 +1,8 @@
 """Check every headline number in the final report against the saved results (no data needed).
 
-Each claim is the number as printed in the final report (IMRT_Final_Report.pdf, 30 Nov 2026) and the
-file it comes from; one claim holds the corrected value (see docs/REPORT_CORRECTIONS.md). A claim passes when the saved value, rounded to the precision printed in the report,
+Each claim is the number as printed in the report (report/main.tex -> report/main.pdf) and the file it
+comes from. A claim passes when the saved value, rounded to the printed precision, equals the printed
+number, and the number appears in report/main.tex. A claim passes when the saved value, rounded to the precision printed in the report,
 equals the printed number. Run in CI so the report, results/SUMMARY.md and results/ cannot drift apart.
 
     python scripts/check_report.py        exit code 1 if any claim fails
@@ -99,8 +100,8 @@ CLAIMS = [  # (section, what, printed in report, saved value)
     ("4.6", "equispaced at 17% limit", "52.683", float(vs["Rectum DVC plan (easy beams)"]["objective"])),
     ("5", "beam budget K=5 vs all 10 candidates (%)", "16.6", pct(opt(5), res["all10_lp"]["objective"])),
     # largest relative violation over every plan whose objective the report quotes (Tables 2-6).
-    # The 30 Nov PDF prints 3.2e-10 (the largest among the 2-degree plans only); the certified K=6
-    # plan in Table 4 reaches 1.2e-9. Corrected value; all plans pass the 1e-6 tolerance either way.
+    # The 30 Nov PDF printed 3.2e-10 (the largest among the 2-degree plans only); the certified K=6
+    # plan in Table 4 reaches 1.2e-9. Corrected in report/main.tex (docs/REPORT_CORRECTIONS.md).
     ("abstract", "largest violation of a quoted plan (x1e-9)", "1.2", 1e9 * max(
         [float(r["max_rel_violation"]) for r in vs.values()]
         + [float(r["max_rel_violation"]) for r in fc.values()]
@@ -114,9 +115,11 @@ def rounds_to(value, printed):
     return Decimal(repr(abs(value))).quantize(places, ROUND_HALF_UP) == q and (value < 0) == printed.startswith("-")
 
 
+TEX = (Path(__file__).resolve().parents[1] / "report" / "main.tex").read_text().replace(",", "").replace("{}", "")
+
 bad = 0
 for sec, what, printed, value in CLAIMS:
-    ok = rounds_to(float(value), printed)
+    ok = rounds_to(float(value), printed) and printed in TEX
     bad += not ok
     print(f"{'ok  ' if ok else 'FAIL'} §{sec:<8} {what:<45} report {printed:>8}   saved {float(value):.6g}")
 print(f"\n{len(CLAIMS) - bad}/{len(CLAIMS)} report numbers match the saved results")

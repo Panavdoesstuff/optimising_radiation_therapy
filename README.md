@@ -61,9 +61,9 @@ CORT numbers; they show the method working (see [`results/demo/REPORT.md`](resul
 
 ## Report ↔ repository
 
-The final report (Milestones 1–3, 30 Nov 2026) maps onto the code like this. Every number in it is
-checked against the saved results by `scripts/check_report.py` (55 numbers, runs in CI); corrections to
-the PDF are listed in [`docs/REPORT_CORRECTIONS.md`](docs/REPORT_CORRECTIONS.md).
+The final report is in [`report/main.pdf`](report/main.pdf) (LaTeX source `report/main.tex`, build with `make report`). It maps onto the code like this. Every number in it is
+checked against the saved results by `scripts/check_report.py` (55 numbers, runs in CI); changes from the
+30 November PDF are listed in [`docs/REPORT_CORRECTIONS.md`](docs/REPORT_CORRECTIONS.md).
 
 | Milestone (report section) | Modules (`src/`) | Scripts (`scripts/`) | Main outputs (`results/`) |
 |---|---|---|---|

@@ -10,3 +10,12 @@ TG119/
 Prostate_Dicom/
 codeSnippetsCortDataset/
 *.mat
+
+# LaTeX build files (report/main.pdf is committed)
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
