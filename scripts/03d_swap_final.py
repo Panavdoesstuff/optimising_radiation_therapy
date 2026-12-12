@@ -8,7 +8,7 @@
    (approximation; bracketed below by the same beams without the limit).
 Writes results/swap_final.json and the plans' solutions; every plan verified on the full grid.
 """
-import json, sys, time, warnings
+import json, sys, warnings
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np

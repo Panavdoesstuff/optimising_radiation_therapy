@@ -10,10 +10,12 @@ OUT = config.RESULTS_DIR / "improve" / "dvc"
 spec = easy_lp.Spec()
 easy = 52.53441633869798
 rows = []
+P = None
 for f in sorted(glob.glob(str(OUT / "plan_*.npz"))):
     m = re.match(r"plan_(.+)_a(\d+)\.npz", Path(f).name); tag, a = m.group(1), int(m.group(2)) / 1000
     beams = config.PROSTATE_5 if not tag.startswith("b5") else [108, 144, 180, 216, 252]
-    P = problem.build("prostate", beams) if "P" not in globals() or P.angles != beams else P
+    if P is None or P.angles != beams:
+        P = problem.build("prostate", beams)
     sets = P.sets("disjoint"); R = sets["Rectum"]
     x = np.load(f)["x"]; v = verify.verify(P, sets, spec, x, dvcs=[("Rectum", 50.0, a)])
     d = P.dose(x); n = int((d[R] > 50 * (1 + 1e-6)).sum())

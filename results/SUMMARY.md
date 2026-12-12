@@ -28,8 +28,8 @@ as `SUMMARY_v1.md`; this one adds the second optimisation round (`results/improv
 - **`verify.py`** recomputes `d = D x` independently of the solver, checks every constraint on the
   full grid and recomputes the objective. Every plan below passes (largest relative violation 3.2×10⁻¹⁰,
   tolerance 10⁻⁶; `final_comparison.csv`, `verification_summary.csv`, `improve/*/REPORT.md`).
-- 18 tests (TG119 loader tests plus synthetic tests for row generation, the MILP relaxation and the
-  voxel floor). `scripts/08_final_figures.py` re-verifies the four headline plans before plotting.
+- 23 tests (TG119 loader tests plus synthetic tests for row generation, the MILP relaxation, the
+  voxel floor and the phantom; the phantom demo `scripts/demo.py` runs the whole method without the data). `scripts/08_final_figures.py` re-verifies the four headline plans before plotting.
 
 ## 2. Easy problem: LP on 5 equispaced beams (0°, 72°, 144°, 216°, 288°)
 

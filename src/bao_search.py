@@ -4,7 +4,7 @@ import time, warnings
 import numpy as np
 import scipy.sparse as sp
 from . import config, problem, easy_lp, hard_bao, verify
-from .hard_bao import _IncrementalLP, _cost, _dose_rows, full_dose, add_rows
+from .hard_bao import _IncrementalLP, _cost, full_dose, add_rows
 
 CANDS = list(range(0, 360, 18))
 _W = {}

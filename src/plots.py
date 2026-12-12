@@ -225,7 +225,7 @@ def fig_rectum_distance(path, dist_proj, ptv_proj, dist_r, dose_plans, t, alpha,
                 arrowprops=dict(arrowstyle="-", color=INK2, lw=0.8))
     ax.set_xlabel("Distance to PTV (mm)"); ax.set_ylabel("Rectum volume within this distance (%)")
     ax.set_ylim(0, 102); ax.set_xlim(0, np.percentile(dist_r, 99))
-    ax.set_title(f"Share of the rectum close to the PTV")
+    ax.set_title("Share of the rectum close to the PTV")
     fig.suptitle(title or f"Rectal dose and distance to the PTV (limit: ≤{alpha:.0%} above {t:g} Gy)")
     fig.savefig(path, dpi=200); plt.close(fig)
 

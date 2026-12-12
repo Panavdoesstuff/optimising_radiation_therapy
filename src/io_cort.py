@@ -42,7 +42,7 @@ def load_mat(path, key=None):
             warnings.simplefilter("ignore", DeprecationWarning)
             m = sio.loadmat(path)
         m = {k: v for k, v in m.items() if not k.startswith("__")}
-    except (NotImplementedError, ValueError) as e:
+    except (NotImplementedError, ValueError):
         if not _is_hdf5(path):
             raise
         import h5py

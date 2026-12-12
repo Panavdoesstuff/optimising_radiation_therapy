@@ -66,7 +66,6 @@ def test_voxel_dose_floor_is_a_lower_bound():
     P, sets = _synthetic()
     _, spec = _binding_cap(P, sets)
     r = easy_lp.solve_lp_rowgen(P, spec, sets, verbose=False)
-    d = P.dose(r["x"][:P.n_beamlets])
     vox = sets["Rectum"]
     from scipy.optimize import linprog
     one = easy_lp.build_model(P, spec, sets, extra_cap=r["body_rows"])

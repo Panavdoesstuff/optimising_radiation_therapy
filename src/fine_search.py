@@ -1,7 +1,7 @@
 """Fine-angle local search for K-beam plans (angles on the 2-degree dataset grid).
 Each evaluation builds a Reduced over exactly the K beams (cheap: ~0.06 s per beam load) and solves
 the exact LP with all-row generation (hard_bao.rowgen_active)."""
-import json, time, warnings
+import time, warnings
 import numpy as np
 import scipy.sparse as sp
 

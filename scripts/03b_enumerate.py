@@ -9,7 +9,7 @@ infeasible is infeasible for the full problem too (the reduced LP is a relaxatio
 Resumable: one JSON line per subset in results/enum/K{K}.jsonl. Parallel: ENUM_WORKERS processes,
 each seeded with the saved body-row pool.
 """
-import itertools, json, os, sys, time, warnings
+import itertools, json, sys, time, warnings
 from multiprocessing import Pool
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

@@ -1,6 +1,5 @@
 """Rectal V50 improvement: hinge-surrogate LPs, reweighting, fix-and-resolve from better rankings.
 All plans are feasible points (upper bounds). Body cap by row generation, as in easy_lp."""
-import time
 import numpy as np
 import scipy.sparse as sp
 from scipy.optimize import linprog

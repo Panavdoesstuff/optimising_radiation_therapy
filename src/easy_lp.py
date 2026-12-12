@@ -4,7 +4,7 @@ Variables: x (beamlet intensities, n_x), then optional slacks s (target shortfal
 Dose d = D x is in Gy (D is Gy per MU).
 """
 import time
-from dataclasses import dataclass, field, replace, asdict
+from dataclasses import dataclass, field, replace
 import numpy as np
 import scipy.sparse as sp
 from scipy.optimize import linprog

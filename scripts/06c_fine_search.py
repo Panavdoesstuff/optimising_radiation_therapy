@@ -1,6 +1,6 @@
 """Fine-angle coordinate descent + perturbation restarts. Usage: 06c_fine_search.py K [budget_hours]
 Starts from the current best plan for K; caches every evaluation in results/improve/fine/evals.jsonl."""
-import itertools, json, sys, time, random
+import json, sys, time, random
 from multiprocessing import Pool
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
