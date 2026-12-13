@@ -1,0 +1,17 @@
+[
+ {
+  "file": "bladder_goal_K6_380.npz",
+  "objective": 37.89992674519494,
+  "whole_bladder_limit": 0.38
+ },
+ {
+  "file": "bladder_goal_K6_370.npz",
+  "objective": 38.875955489097656,
+  "whole_bladder_limit": 0.37
+ },
+ {
+  "file": "bladder_goal_K6_360.npz",
+  "objective": 40.80640099447003,
+  "whole_bladder_limit": 0.36
+ }
+]

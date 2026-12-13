@@ -12,7 +12,7 @@ every dose cap including all 675,120 body voxels, recomputed objective). This pa
    - **Proven optimal**, 5 beams: 47.205 (−10.1%) on the 36° grid, **44.203 (−15.9%)** on the 18° grid.
    - **Best found**, any 2° angle: **41.632 (−20.8%)** with 5 beams, **37.285 (−29.0%)** with 6, 35.028 (−33.3%) with 7.
    - **Against the best rotation** of the equispaced beams (45.782, the fair baseline) the 5-beam gain is **9.1%**.
-   - The best 6-beam plan also meets both dose-volume goals of the brief (rectum V50 12.6%, bladder V30 27.9%).
+   - Bladder goal of the brief (V30 ≤ 30%): the best 6-beam plan meets it **outside the targets** (27.9%) but not for the **whole bladder** (39.6%), because 16% of the bladder lies inside the targets (§4b).
    The best-found angles are not proven optimal; their intensities are (§3c).
 3. **We have proofs where they are possible.** Optimal beams on the 36° grid (K = 3–6) and the 18° grid (K = 3, 4, 5),
    and a lower bound of **29.548** for every plan on the 180 angles, with any number of beams.
@@ -105,7 +105,7 @@ because no subset is unresolved (`results/improve/bao18/`, `results/improve/cert
 **18° grid, K = 5: superset pruning** (`results/improve/cert18b/`). Removing beams can only raise the LP value, so when the
 LP on a set of 6–8 beams is already worse than the incumbent, all its 5-beam subsets are ruled out at once. 3,010 LPs
 covered all 15,504 subsets (1 solved, 15,503 pruned, **0 unresolved**; about 25 CPU hours). Optimum **44.203**, smallest
-pruned bound 44.20397. `scripts/13_check_certificate.py` rechecked the coverage and re-proved 16 of the sets from the raw data.
+pruned bound 44.20397. `scripts/13_check_certificate.py` rechecked the coverage and re-proved 60 of the sets from the raw data.
 
 ### 3c. Best-found plans at 2° angles (angles not proven optimal)
 
@@ -169,8 +169,44 @@ Best found 5 in steps (`improve/dvc3/`): 13.5% → 41.644 (+0.03%), 13% → 42.0
   can exceed by at most 24.8 Gy (`scripts/12_check_v50_floor.py`).
 - **Open:** the lowest reachable V50 lies in [1.22%, 15.76%] for the equispaced beams and [4.87%, 12.11%] for the best 5. Failing
   to go lower is a heuristic failure, not a proof.
-- **The brief's own limits cost nothing on the best 6 beams.** The LP optimum already satisfies them, so it is also the
-  optimum of the dose-volume MILP for those beams.
+- **Counted outside the targets, the brief's own limits cost nothing on the best 6 beams.** The LP optimum already satisfies them,
+  so it is also the optimum of the dose-volume MILP for those beams.
+
+## 4b. The goals on whole organs (`whole_organ_metrics.csv`, `improve/robust/`)
+
+121 of 1,764 rectal voxels and 1,888 of 11,596 bladder voxels lie inside the targets and always get at least 56 Gy. All other organ
+figures on this page leave them out.
+
+| | Easy | Proven 5 (36°) | Proven 5 (18°) | Best found 5 | Best found 6 |
+|---|---|---|---|---|---|
+| Rectum V50, outside / whole | 18.7% / 24.3% | 14.2% / 20.1% | 14.2% / 20.1% | 13.8% / 19.7% | 12.6% / 18.6% |
+| Bladder V30, outside / whole | 52.0% / 59.8% | 50.2% / 58.3% | 33.9% / 44.7% | 32.0% / 43.1% | 27.9% / 39.6% |
+
+Whole-bladder limit on the best 6 beams (`scripts/16_whole_bladder_goal.py`; feasible plans, so prices are upper bounds):
+
+| Limit | Objective | Price |
+|---|---|---|
+| none (39.6%) | 37.285 | |
+| 38% | 37.900 | +1.6% |
+| 37% | 38.876 | +4.3% |
+| 36% | 40.806 | +9.4% |
+| 35% | not reached by the heuristic | |
+
+**Proven floor** (`scripts/17_whole_bladder_floor.py`): 1,075 outside voxels are above 30 Gy in every feasible plan, and at least 149
+more must be, so V30 ≥ 26.8%. The lowest reachable value lies in [26.8%, 36.0%]. The 30% goal is neither reached nor ruled out.
+
+## 4c. Other weights (`improve/robust/weights.json`, `scripts/15_weights_and_organs.py`)
+
+| Weights (rectum, bladder, body) | Easy | 20° rotation | Best found 5 | vs easy | vs rotation | Proven best 5 on the 36° grid |
+|---|---|---|---|---|---|---|
+| 1, 0.6, 0.6 (used) | 52.53 | 45.78 | 41.63 | −20.8% | −9.1% | 108, 144, 180, 216, 252 |
+| 2, 0.6, 0.6 | 79.63 | 71.43 | 63.32 | −20.5% | −11.4% | same |
+| 1, 1.2, 0.6 | 69.60 | 58.24 | 55.29 | −20.6% | −5.1% | 72, 144, 180, 216, 288 |
+| 1, 0.6, 1.2 | 58.03 | 51.08 | 46.94 | −19.1% | −8.1% | same |
+| 1, 1, 1 | 67.90 | 57.79 | 54.39 | −19.9% | −5.9% | 72, 144, 180, 216, 288 |
+
+The gain over the easy plan is robust; the exact beams and the margin over the rotation depend on the weights. All 252 subsets were
+solved for every weighting (1,260 LPs, 0 unresolved). The 20° rotation is the best one for the first weighting.
 
 ## 5. Price of realism (Fig 4, Fig 5, Fig 7, Fig 9, `before_after_body_cap.csv`)
 
@@ -192,9 +228,9 @@ tissue and rose 7–24% once the cap was imposed.
 1. **Proofs cover the grids only:** 36° for K = 3…6, 18° for K = 3, 4, 5. Free-angle plans are best found.
 2. **The free-angle plans are local optima** under one-beam replacement and small two-beam moves; a better plan that differs
    in several beams at once is possible.
-3. **The rectal limit is bracketed, not solved** (§4), and none of our 5-beam plans with a limit meets bladder V30 ≤ 30%.
-4. **Mean-dose objective with fixed weights (1, 0.6, 0.6).** Different weights would choose different
-   beams. Part of the gain is rectum and bladder sparing, so it depends on those weights.
+3. **The rectal limit and the whole-bladder goal are bracketed, not solved** (§4, §4b), and none of our 5-beam plans with a limit meets bladder V30 ≤ 30%.
+4. **Mean-dose objective with fixed weights (1, 0.6, 0.6).** The gain over the easy plan holds
+   under four other weightings, but the best beams can change (§4c). The free-angle search was run for one weighting only.
 5. **Clinical realism not modelled:** fluence smoothness and deliverability, robustness to setup error
    and organ motion, and more than one patient. The numbers belong to this one patient; the method does not.
 6. The 5-beam base case follows the paper. Clinical IMRT usually uses 5–9 beams or arcs.
@@ -208,7 +244,7 @@ tissue and rose 7–24% once the cap was imposed.
 | Hard problem | dose-volume MILP | beam selection is the headline, solved by enumeration | the dose-volume MILP never produced a feasible point; the big-M beam MILP's bound never moved |
 | Candidate beams | every 20° or 10° | 36° and 18° grids, then free 2° angles | both grids contain the easy plan's beams, so the easy plan is a feasible point |
 | Rectum limit | ≤50% above 50 Gy | ≤17% originally, then down to 12.11% | 50% was already met; tighter limits found by the later sweeps |
-| Bladder limit | ≤30% above 30 Gy | not imposed, reported | the rectum-only exact MILP already failed; the best 6-beam plan meets it anyway |
+| Bladder limit | ≤30% above 30 Gy | reported for all plans, imposed on the best 6 beams | met outside the targets, not for the whole bladder (§4b) |
 | Solver | HiGHS via scipy | HiGHS via scipy and highspy | same engine; highspy re-solves after adding rows |
 
 ## 8. Suggested 10-minute talk
@@ -219,7 +255,7 @@ tissue and rose 7–24% once the cap was imposed.
 4. Hard model (1.5 min): one binary per beam; why the big-M MILP cannot work (§3d, two lines).
 5. Exact answer (2 min): enumeration, superset pruning, Fig 7: proven vs best found, and the 29.548 bound.
 6. Where the gain comes from (1.5 min): Fig 8, Fig 11 and the front-back axis.
-7. Limits and next steps (1 min): §6; a tighter bound, the bladder limit, more patients and weights.
+7. Limits and next steps (1 min): §6; a tighter bound, beams chosen for the whole-bladder goal, more patients.
 
 ## Files
 

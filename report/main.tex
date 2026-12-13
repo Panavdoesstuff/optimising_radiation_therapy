@@ -1,12 +1,35 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.3cm]{geometry}
-\usepackage{amsmath,amssymb}
+\usepackage{amsmath}
 \usepackage{booktabs,array,tabularx}
 \usepackage{graphicx}
-\usepackage[section]{placeins}
+\usepackage[section,above,below]{placeins}
 \usepackage{float}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[font=small,labelfont=bf]{caption}
+\usepackage{amsthm,microtype,enumitem}
+\usepackage{newpxtext,newpxmath}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,fancyhdr}
+\definecolor{ink}{HTML}{1A4A8C}
+\definecolor{pale}{HTML}{EEF3FA}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{0.7em}{}[{\color{ink}\titlerule[0.6pt]}]
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{14pt}
+\fancyhead[L]{\small\color{gray}Optimising radiation therapy for a prostate cancer case}
+\fancyhead[R]{\small\color{gray}AIT 203}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheoremstyle{tight}{6pt}{4pt}{\itshape}{}{\bfseries\color{ink}}{.}{0.5em}{}
+\theoremstyle{tight}\newtheorem{prop}{Proposition}
+\newcommand{\proven}{\textcolor{OliveGreen}{\textbf{Proven}}}
+\newcommand{\found}{\textcolor{BurntOrange}{\textbf{Best found}}}
+\usepackage{needspace,etoolbox}
+\pretocmd{\section}{\needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{5\baselineskip}}{}{}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
+\emergencystretch=2.5em
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue}
 \setlength{\parskip}{0.4em}
@@ -21,30 +44,43 @@
 \newcommand{\dmean}[1]{\bar d_{#1}}
 \newcommand{\bs}{\ensuremath{\mathbf{x}}}
 
-\title{\Large\textbf{Optimising Radiation Therapy for a Prostate Cancer Case}\\[4pt]
+\title{\vspace{-1.2cm}\LARGE\textbf{\textcolor{ink}{Optimising Radiation Therapy for a Prostate Cancer Case}}\\[6pt]
 \large Final project report\\[2pt]
 \normalsize Optimisation (AIT 203)}
 \author{Panav R G (BC2025069) \and Karthik Annadurai (IC2025016)}
 \date{}
 
 \begin{document}
-\maketitle
+\maketitle\thispagestyle{empty}\vspace{-0.6cm}
 
 \begin{abstract}
 \noindent
 Radiotherapy planning must give the tumour its full dose while sparing the organs around it.
-On one real prostate case (CORT: 180 possible beams, 25,404 beamlets, 3 million voxels) we solve two versions of the problem.
-The \emph{easy} one is a linear program with 5 equispaced beams; its optimal objective, a weighted mean organ dose, is \ObjEasy.
-The \emph{hard} one also chooses the beams, which makes it a mixed-integer program.
-With beams on an 18$^\circ$ grid, the proven best 5 beams score \ObjFiveCertB\ (\PctFiveCertB).
-With any of the 180 angles, the best 5 beams we found score \textbf{\ObjFiveBest} (\PctFiveBest), and are \GainFiveRot\% better than the best rotation of the equispaced plan.
-Their intensities are proven optimal; the choice of angles is the best found, not proven.
-Six beams reach \ObjSixBest\ and meet both dose-volume goals of the project brief without being told to.
-No plan with any number of these beams can score below \GlobalLB, which we also prove.
+On one real prostate case (CORT: 180 possible beams, 25,404 beamlets, 3 million voxels) we solve an \emph{easy} problem, a linear program with 5 fixed beams, and a \emph{hard} one that also chooses the beams, a mixed-integer program.
+The standard big-M formulation of the hard problem proved nothing in our runs, and we show why. Splitting it into linear programs, with bounds that rule out many beam sets at once, gives proven optima on two grids of beam angles and better plans, without proof, when all 180 angles are allowed. We then measure what clinical dose limits cost, test the conclusions under other objective weights, and recheck the main results with a program that shares no code with the solver.
 \end{abstract}
 
+\begin{tcolorbox}[colback=pale,colframe=ink,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,title={\textbf{Main results} (objective: weighted mean organ dose, lower is better)},fonttitle=\small]
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrl@{}}
+Easy problem: 5 equispaced beams & \ObjEasy & & \proven\\
+Hard problem: best 5 beams on the 18$^\circ$ grid & \ObjFiveCertB & \PctFiveCertB & \proven\\
+Hard problem: best 5 beams, any of 180 angles & \ObjFiveBest & \PctFiveBest & \found\\
+\quad the same, against the best rotation of 5 equispaced beams & & $-$\GainFiveRot\% & \found\\
+Hard problem: best 6 beams, any of 180 angles & \ObjSixBest & \PctSixBest & \found\\
+\quad the same, against the best rotation of 6 equispaced beams & & $-$\GainSixRot\% & \found\\
+Lower bound for any plan, any number of beams & \GlobalLB & & \proven\\
+\end{tabularx}
+
+\smallskip
+\textbf{Clinical goal.} Our goal is at most 30\% of the bladder above 30~Gy. The best 6 beams give \OBladBestSix\% outside the target but \WBladBestSix\% for the whole bladder, 16\% of which lies inside the target. With these beams the whole-bladder figure is proven to be at least \BgFloor\%; the best plan we found reaches \BgTight\%.
+\end{tcolorbox}
+
 \setcounter{tocdepth}{1}
-\tableofcontents
+{\setlength{\parskip}{0pt}\tableofcontents}
+
+\paragraph{How this report relates to the presentations.}
+Section~1 covers the first presentation (proposal and motivation). Sections~2 to~4 cover the second (formulation, solution, analysis). The proposal announced a linear program as the easy problem, and beam-angle selection with dose-volume constraints as the hard one, followed by the ``price of realism''; Sections~\ref{sec:impl}, \ref{sec:goals}, \ref{sec:dvc} and~\ref{sec:price} give the results of each. The experiments that were still open are completed here: the dose-volume goal for the whole bladder (Section~\ref{sec:goals}) and the effect of the objective weights (Section~\ref{sec:weights}).
 
 %==========================================================================================
 \section{Proposal and motivation}
@@ -60,10 +96,11 @@ We use the prostate case of the CORT dataset (Craft, Bangert, Long, Papp and Unk
 It is real patient geometry with a precomputed dose-influence matrix.
 We also used the dataset's small TG119 phantom case to test our code.
 
-\begin{itemize}\itemsep0pt
+\begin{itemize}[itemsep=1pt,topsep=2pt]
 \item \textbf{Size.} 180 candidate beams (every 2$^\circ$), 25,404 beamlets in total (about 141 per beam), a 184$\times$184$\times$90 voxel grid with 3~mm voxels (3.05 million voxels), stored as one sparse dose matrix per beam.
 \item \textbf{Features.} The dose matrix $D$, the voxel lists of each structure, the beamlet-to-beam map, and published reference doses for checking.
-\item \textbf{Structures.} Two targets, PTV$_{68}$ (6,770 voxels, prescribed 68~Gy) and PTV$_{56}$ (8,483 voxels, 56~Gy); the rectum $R$ (1,643 voxels outside the targets); the bladder $B$ (9,708 voxels); and the body $N$, all 675,120 body voxels outside the two targets (it includes the rectum and bladder, so their dose is also counted in the body term). 121 of the 1,764 rectal voxels lie inside the targets; they are excluded from $R$ and necessarily receive at least 56~Gy. Every rectal figure in this report (mean, V50) is therefore for the rectum outside the targets.
+\item \textbf{Structures.} Two targets, PTV$_{68}$ (6,770 voxels, prescribed 68~Gy) and PTV$_{56}$ (8,483 voxels, 56~Gy); the rectum $R$ (1,643 voxels outside the targets); the bladder $B$ (9,708 voxels); and the body $N$, all 675,120 body voxels outside the two targets (it includes the rectum and bladder, so their dose is also counted in the body term). 
+\item \textbf{Overlap.} The organs and the targets overlap: 121 of the 1,764 rectal voxels (7\%) and 1,888 of the 11,596 bladder voxels (16\%) lie inside a target. They must receive at least 56~Gy, so no plan can spare them, and $R$ and $B$ leave them out. Organ figures are for the part \emph{outside} the targets unless we say ``whole organ''. The difference matters for the dose-volume goals, so Section~\ref{sec:goals} reports both.
 \end{itemize}
 
 \begin{table}[H]
@@ -91,7 +128,12 @@ With 25,404 intensities and millions of voxel doses, no planner can tune this by
 The number of choices is also combinatorial: there are $\binom{180}{5}\approx 1.5\times10^9$ ways to pick 5 of the 180 beam angles.
 A better plan lowers the dose to organs at risk for the same tumour coverage, which can mean fewer side effects or room for a higher tumour dose.
 A plan with fewer beams also takes less time to deliver.
-We make no clinical claims: one patient, a mean-dose objective and fixed weights (Section~\ref{sec:limits}).
+We make no clinical claims: one patient and a mean-dose objective (Section~\ref{sec:limits}).
+
+\subsection{Related work}
+Optimisation in IMRT is well studied; Ehrgott et al.\ \cite{ehrgott} survey the mathematical models. With the beams given, choosing the intensities can be kept linear, as Romeijn et al.\ \cite{romeijn} show; our easy problem is of this kind. Choosing the angles is the harder part. Bortfeld and Schlegel \cite{bortfeld} showed that it is non-convex and used simulated annealing on a simplified dose model; they concluded that with more than three beams the best directions tend to be evenly spread. Lee et al.\ \cite{lee} chose beam angles and intensity maps together with mixed-integer models. Aleman et al.\ \cite{aleman} used local search and simulated annealing over neighbourhoods of beam sets, and Bertsimas et al.\ \cite{bertsimas} combined simulated annealing with gradient information, solving a linear program for the intensities.
+
+Our formulation and our search moves follow this line of work. What this project adds is proof, for one public case: optimal beam sets on two grids with every subset accounted for, a lower bound that holds for any number of the 180 beams, and a separate program that rechecks the results from the raw data. It also tests the even-spacing rule on this patient (Section~\ref{sec:fair}).
 
 %==========================================================================================
 \section{Mathematical formulation}
@@ -157,19 +199,68 @@ Clinical goals are of the form ``at most a fraction $\alpha$ of an organ above $
 d_i\le t+M z_i\ (i\in S),\qquad \sum_{i\in S}z_i\le\lfloor\alpha|S|\rfloor,\qquad z_i\in\{0,1\}.
 \label{eq:dvc}
 \end{equation}
-For the rectum this adds 1,643 binaries (and 9,708 for the bladder). We solved the beam-selection model (\ref{eq:hard}) exactly on grids, and studied tighter rectal limits with LP-based heuristics (Section~\ref{sec:dvc}). The bladder limit was not imposed; bladder V30 is an outcome (Table~\ref{tab:compare}).
+For the rectum this adds 1,643 binaries (and 9,708 for the bladder). We solved the beam-selection model (\ref{eq:hard}) exactly on grids, and studied tighter rectal limits with LP-based heuristics (Section~\ref{sec:dvc}). For the bladder, Section~\ref{sec:goals} adds a limit to the best 6 beams; in all other models bladder V30 is an outcome.
 
 %==========================================================================================
 \section{Solution}\label{sec:impl}
 %==========================================================================================
 \subsection{Implementation and verification}
-Everything is Python: SciPy and h5py for the data, HiGHS (via SciPy and \texttt{highspy}) for LPs and MILPs.
-\begin{itemize}\itemsep0pt
-\item \textbf{Row generation.} Solve the LP with the body rows collected so far, recompute $d=Dx$ on the full grid, add every body voxel above the cap (and those within 0.5~Gy of it), and repeat. Each reduced LP is a relaxation, so a solution that violates nothing is optimal for the full problem. The easy LP converged in 3 rounds using \BodyRowsUsed\ of \BodyRowsTotal\ body rows.
-\item \textbf{Computing effort.} The beam searches and proofs evaluated about 23,500 beam sets, each with its own LP. The logged solve times add up to 126 hours, summed over parallel workers on one laptop. This leaves out the MILP runs, the rectal-limit runs, the all-beam bound and 1,895 early evaluations whose times were not logged.
+Everything is Python: SciPy and h5py for the data, HiGHS \cite{highs} (via SciPy and \texttt{highspy}) for LPs and MILPs.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Row generation.} Solve the LP with the body rows collected so far, recompute $d=Dx$ on the full grid, add every body voxel above the cap (and those within 0.5~Gy of it), and repeat. By Proposition~\ref{prop:rows} the result is optimal for the full problem. The easy LP converged in 3 rounds using \BodyRowsUsed\ of \BodyRowsTotal\ body rows.
+\item \textbf{Computing effort.} The beam searches and proofs evaluated about 23,500 beam sets, each with its own LP. The logged solve times add up to 126 hours, summed over parallel workers on one laptop. This leaves out the MILP runs, the rectal-limit runs, the all-beam bound, the runs of Sections~\ref{sec:goals} and~\ref{sec:weights}, and 1,895 early evaluations whose times were not logged.
 \item \textbf{Reference check.} Our model reproduces all 12 published min/mean/max doses (relative error $\le 3\times10^{-5}$) and the objective and organ means of both published LPs (largest relative difference $4.3\times10^{-4}$; the published values are rounded to 4 digits).
-\item \textbf{Independent verifier.} \texttt{src/verify.py} takes only $x$, reloads $D$, recomputes $d$ on all voxels, checks bounds, coverage and every cap (all body voxels) and recomputes the objective. A plan passes if every relative violation is below $10^{-6}$. Every plan in this report passes; the largest relative violation among the main plans is $1.2\times10^{-9}$. A second checker (\texttt{scripts/10\_independent\_check.py}), written separately and sharing no code with the project, agrees on every saved plan and proves from the LP duals that the intensities of the main plans are optimal for their beams. 18 automated tests cover the loaders and the row-generation logic.
+\item \textbf{Independent verifier.} \texttt{src/verify.py} takes only $x$, reloads $D$, recomputes $d$ on all voxels, checks bounds, coverage and every cap (all body voxels) and recomputes the objective. A plan passes if every relative violation is below $10^{-6}$. Every plan in this report passes; the largest relative violation among the main plans is $1.2\times10^{-9}$. A second checker (script \texttt{10}), written separately and sharing no code with the project, agrees on every saved plan and proves from the LP duals that the intensities of the main plans are optimal for their beams. 18 automated tests cover the loaders and the row-generation logic.
 \end{itemize}
+
+\subsection{Why the answers can be trusted}\label{sec:props}
+Every ``proven'' in this report rests on three short facts. Write $f(S)$ for the optimal value of LP (\ref{eq:easy}) on a beam set $S$, with $f(S)=+\infty$ if it is infeasible.
+
+\begin{prop}[Row generation]\label{prop:rows}
+Let $x$ be optimal for the LP with only some of the rows. Its value is a lower bound on the full LP, and if $x$ satisfies all rows it is optimal for the full LP.
+\end{prop}
+\begin{proof}
+Dropping rows enlarges the feasible set, so the minimum cannot rise. If $x$ is feasible for the full LP, its value is also an upper bound.
+\end{proof}
+
+\begin{prop}[Ruling out many beam sets at once]\label{prop:sets}
+If $S\subseteq S'$ then $f(S')\le f(S)$. Hence if a lower bound on $f(S')$ exceeds the value of a known $K$-beam plan, no $K$-beam subset of $S'$ is optimal.
+\end{prop}
+\begin{proof}
+A plan on $S$ becomes a plan on $S'$ with the same dose by giving the extra beams zero intensity. So the minimum over $S'$ is at most the minimum over $S$.
+\end{proof}
+
+\begin{prop}[A bound that does not trust the solver]\label{prop:dual}
+Write the LP as $\min c^\top x$ subject to $Ax\le b$, $0\le x\le u$. For \emph{any} $\lambda\ge0$, every feasible $x$ satisfies
+\[ c^\top x\;\ge\;-\lambda^\top b+\textstyle\sum_j u_j\min\{0,\,(c+A^\top\lambda)_j\}. \]
+\end{prop}
+\begin{proof}
+$c^\top x\ge c^\top x+\lambda^\top(Ax-b)=(c+A^\top\lambda)^\top x-\lambda^\top b$, and each term $(c+A^\top\lambda)_jx_j$ is at least $u_j\min\{0,(c+A^\top\lambda)_j\}$.
+\end{proof}
+
+Proposition~\ref{prop:dual} is what makes an independent check possible. We take the multipliers $\lambda$ from the solver, but recompute the right-hand side ourselves from the raw data. A wrong $\lambda$ can only give a weaker bound, never a false one. Table~\ref{tab:evidence} lists each main claim, its status and how it was checked.
+
+\begin{table}[!tb]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.6cm}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Claim & Status & Evidence & Script\\
+\midrule
+Easy optimum \ObjEasy & \proven & primal and dual values agree to $10^{-11}$ & \texttt{02}, \texttt{10}\\
+Best 3 to 6 beams, 36$^\circ$ grid & \proven & all 792 subsets solved & \texttt{03b}\\
+Best 3 and 4 beams, 18$^\circ$ grid & \proven & all 5,985 subsets solved, pruned or infeasible & \texttt{06a}, \texttt{07a}\\
+Best 5 beams, 18$^\circ$ grid & \proven & all 15,504 subsets covered (Prop.~\ref{prop:sets}); \CertFiveRe\ pruned sets proved again from the raw data & \texttt{09b}, \texttt{13}\\
+No plan below \GlobalLB & \proven & Prop.~\ref{prop:dual} over all 25,404 beamlets & \texttt{09c}, \texttt{11}\\
+Intensities of the best-found plans, for their beams & \proven & duality gap below $10^{-9}$ & \texttt{10}\\
+Whole-bladder V30 $\ge$ \BgFloor\%, best 6 beams & \proven & 2,704 small LPs, Prop.~\ref{prop:dual} & \texttt{17}\\
+\midrule
+Beam angles of the best-found plans & \found & no better plan by moving one beam anywhere; for $K\ge4$ also two beams by up to $\pm6^\circ$ & \texttt{09a}\\
+Prices of dose-volume limits & \found & feasible, verified plans: upper bounds on the true price & \texttt{09c}, \texttt{16}\\
+\bottomrule
+\end{tabularx}
+\caption{What is proven, what is only the best found, and how each claim was checked. Scripts are named by their number in \texttt{scripts/}. Proofs hold up to the solver's tolerance ($10^{-6}$ relative on constraints).}
+\label{tab:evidence}
+\end{table}
 
 \subsection{Easy problem: optimal solution}
 The LP has 721 variables and 47,637 rows after generation, and is solved to a duality gap of $10^{-11}$.
@@ -195,20 +286,20 @@ The capped plan covers both targets: D95 is \DninetyfiveEasy~Gy for PTV$_{68}$ a
 \subsection{Hard problem: why the big-M MILP fails}
 We first solved (\ref{eq:hard}) directly on 20 candidates (every 18$^\circ$), using every third constraint row, for 600--1,800~s per $K$. It explored \MilpNodes\ nodes for $K=3,4,5$. Its own bounds were \MilpBoundThree, \MilpBoundFour\ and \MilpBoundFive, below the all-20-beam LP value \ObjAllTwenty\ (the lowest value any 20-beam plan can have), which we used as the best available bound. The gaps of 28--46\% are measured against \ObjAllTwenty.
 
-The reason is the LP relaxation, where $y_b$ may be fractional. Take the all-20-beam optimum $x^*$ and set $y_b=\max_{j\in\mathcal J_b}x^*_j/x_{\max}$. This is feasible and has $\sum_b y_b=5.34$, because no beamlet comes near $x_{\max}$. Hence for $K\ge6$ the relaxation equals the all-beam LP exactly, and the bound cannot move until almost every binary is fixed. For $K=3,4,5$ the bound also stayed far below the plan values (45--61).
+The reason is the LP relaxation, where $y_b$ may be fractional. Take the all-20-beam optimum $x^*$ and set $y_b=\max_{j\in\mathcal J_b}x^*_j/x_{\max}$. This is feasible and has $\sum_b y_b=5.34$, because no beamlet comes near $x_{\max}$. Hence for $K\ge6$ the relaxation equals the all-beam LP exactly, and the bound cannot move until almost every binary is fixed. For $K=3,4,5$ the bound also stayed far below the plan values (45--61). Our $x_{\max}$ is generous and a smaller one would help somewhat, but it must stay above the intensities that good plans use (up to about 5,500 here). Even then a beam whose strongest beamlet runs at half that level counts as only half a beam, so the relaxation can still spread a budget of $K$ over many more than $K$ beams.
 
 \subsection{Hard problem: exact solution by enumeration}
 Since each beam subset is an LP, we solve the problem exactly by solving subsets.
-\begin{itemize}\itemsep0pt
+\begin{itemize}[itemsep=1pt,topsep=2pt]
 \item \textbf{36$^\circ$ grid (10 candidates), $K=3\ldots6$:} all 792 subsets solved as exact LPs with row generation on every row, each verified on the full grid. Six 3-beam subsets are infeasible (proven); none is unresolved. About 1.5~h on 4 cores. The minimum per $K$ is therefore the proven optimum.
 \item \textbf{18$^\circ$ grid (20 candidates), $K=3,4$:} pruned enumeration. A subset's reduced LP inside row generation is a lower bound for it; if it exceeds the incumbent plan's value, the subset cannot win. For $K=4$: 4,845 subsets, 4,844 pruned, 1 solved, 0 unresolved, 171~min on 4 workers; the smallest pruned bound is 49.2639, only 0.0013 above the optimum 49.263. For $K=3$: 1,140 subsets, 1,042 pruned, 98 infeasible, 0 unresolved.
-\item \textbf{18$^\circ$ grid, $K=5$:} 15,504 subsets would take too long one at a time, so we pruned them in groups. Removing beams can only raise the LP value, so if the LP on a \emph{larger} set of 6 to 8 beams is already worse than the incumbent, every 5-beam subset inside it is ruled out at once. This needed \CertFiveSets\ LPs instead of 15,504 and left 0 unresolved: the optimum is \ObjFiveCertB, and the smallest pruned bound is \CertFiveMin. A separate script confirmed that every subset is covered and re-proved \CertFiveRe\ of the discarded sets from the raw data.
+\item \textbf{18$^\circ$ grid, $K=5$:} 15,504 subsets would take too long one at a time, so we pruned them in groups. By Proposition~\ref{prop:sets}, if the LP on a \emph{larger} set of 6 to 8 beams is already worse than the incumbent, every 5-beam subset inside it is ruled out at once. This needed \CertFiveSets\ LPs instead of 15,504 and left 0 unresolved: the optimum is \ObjFiveCertB, and the smallest pruned bound is \CertFiveMin. A separate script confirmed that every subset is covered and re-proved \CertFiveRe\ of the discarded sets from the raw data.
 \end{itemize}
 Both grids contain the easy plan's beams, so the easy plan is a feasible point of each.
 
 \subsection{Hard problem: any of the 180 angles}\label{sec:free}
 With all 180 angles there are 1.5 billion 5-beam subsets, so enumeration is out of reach and we search instead. Every candidate is still an exact LP, and a candidate is dropped as soon as its reduced LP (a lower bound) exceeds the current best.
-\begin{itemize}\itemsep0pt
+\begin{itemize}[itemsep=1pt,topsep=2pt]
 \item \textbf{Local descent.} From the best grid plans, shift one beam by up to $\pm14^\circ$, keep improvements, repeat. For $K=5$ this went 44.203 $\to$ 43.601 $\to$ 42.122 $\to$ 41.671 $\to$ 41.632.
 \item \textbf{Wider search.} Replace any beam by any angle around the circle, shift two beams together, and start again from other good plans, including plans made by adding a beam to the best $K-1$ beams or removing one from the best $K+1$.
 \item \textbf{Result.} All five plans ($K=3\ldots7$) are \emph{stable}: replacing any one beam by any other of the 180 angles does not improve the plan (875 alternatives for $K=5$, 1,044 for $K=6$, 1,211 for $K=7$, each solved, ruled out by a bound, or infeasible). For $K=4\ldots7$, moving two beams at once by up to $\pm6^\circ$ each does not improve it either.
@@ -244,7 +335,7 @@ $K$ & \textbf{Proven optimum}, 36$^\circ$ grid & \textbf{Proven optimum}, 18$^\c
 \label{fig:budget}
 \end{figure}
 
-\paragraph{Is the easy plan a fair baseline?}
+\subsection{Is the easy plan a fair baseline?}\label{sec:fair}
 The easy plan starts at 0$^\circ$, and that choice matters: rotating the same five beams changes the objective a lot. We therefore also compare against the best rotation, for the same number of beams (Table~\ref{tab:equi}).
 \begin{table}[H]
 \centering\small
@@ -263,6 +354,8 @@ $K$ & from 0$^\circ$ & best rotation (offset) & Chosen beams & from 0$^\circ$ & 
 \label{tab:equi}
 \end{table}
 Against the best rotation the 5-beam gain is \GainFiveRot\%, less than half of the \GainFiveZero\% measured from 0$^\circ$. The choice of grid matters as much: the proven 36$^\circ$-grid plan (\ObjFiveCertA) is worse than that rotation, while the proven 18$^\circ$-grid plan (\ObjFiveCertB) beats it. Six equispaced beams do worse than the best five: they form three opposed pairs, so they cover only three lines through the patient, which is a likely reason.
+
+So for this patient even spacing is not the best choice, although Bortfeld and Schlegel \cite{bortfeld} found it to be the general tendency. The organs here are not spread evenly around the target: the bladder lies in front and the rectum behind, so some directions are much worse than others (Section~\ref{sec:compare}).
 
 \subsection{Key variables of the solutions}
 Table~\ref{tab:keyvars} summarises the optimal intensities of the easy plan and of the main hard plans, and Table~\ref{tab:perbeam} gives the total intensity per beam. Intensities are in the dataset's units; no beamlet reaches the bound $x_{\max}=13{,}600$ (the largest is about 5,500).
@@ -294,7 +387,7 @@ Beamlets at $x_{\max}$ & \AtBoundEasy & \AtBoundCertFive & \AtBoundCertFiveB & \
 %==========================================================================================
 \section{Analysis: easy against hard}
 %==========================================================================================
-\subsection{Comparison on the same data}
+\subsection{Comparison on the same data}\label{sec:compare}
 \begin{table}[H]
 \centering\small
 \setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccccc@{}}
@@ -306,48 +399,81 @@ Change from easy & --- & \PctCertFive & \PctCertFiveB & \PctBestFive & \PctBestS
 Rectum mean (Gy) / V50 & \RectMeanEasy\ / \RectVfiftyEasy\% & \RectMeanCertFive\ / \RectVfiftyCertFive\% & \RectMeanCertFiveB\ / \RectVfiftyCertFiveB\% & \RectMeanBestFive\ / \RectVfiftyBestFive\% & \RectMeanBestSix\ / \RectVfiftyBestSix\%\\
 Bladder mean (Gy) / V30 & \BladMeanEasy\ / \BladVthirtyEasy\% & \BladMeanCertFive\ / \BladVthirtyCertFive\% & \BladMeanCertFiveB\ / \BladVthirtyCertFiveB\% & \BladMeanBestFive\ / \BladVthirtyBestFive\% & \BladMeanBestSix\ / \BladVthirtyBestSix\%\\
 Body mean / max (Gy) & \BodyMeanEasy\ / \BodyMaxEasy & \BodyMeanCertFive\ / \BodyMaxCertFive & \BodyMeanCertFiveB\ / \BodyMaxCertFiveB & \BodyMeanBestFive\ / \BodyMaxBestFive & \BodyMeanBestSix\ / \BodyMaxBestSix\\
+Whole organ: rectum V50 & \WRectEasy\% & \WRectCertFive\% & \WRectCertFiveB\% & \WRectBestFive\% & \WRectBestSix\%\\
+Whole organ: bladder V30 & \WBladEasy\% & \WBladCertFive\% & \WBladCertFiveB\% & \WBladBestFive\% & \WBladBestSix\%\\
 PTV$_{68}$ D95 (Gy) & \DninetyfiveEasy & \DninetyfiveCertFive & \DninetyfiveCertFiveB & \DninetyfiveBestFive & \DninetyfiveBestSix\\
 \bottomrule
 \end{tabular}
-\caption{Easy against hard plans. $^{*}$One more beam than the others. The brief asks for bladder V30 $\le30\%$; this was not a constraint of any model. The beam choices of the two proven plans are optimal on their grids; those of the best-found plans are not proven.}
+\caption{Easy against hard plans. $^{*}$One more beam than the others. The brief asks for bladder V30 $\le30\%$; this was not a constraint of these models. Figures are for the organ outside the targets except in the two whole-organ rows. The beam choices of the two proven plans are optimal on their grids; those of the best-found plans are not proven.}
 \label{tab:compare}
 \end{table}
 
 \paragraph{How the complexity changed the solution.}
 Freeing the beam angles lowers the dose to both organs, but only if the angles can move finely.
-\begin{itemize}\itemsep0pt
+\begin{itemize}[itemsep=1pt,topsep=2pt]
 \item On the 36$^\circ$ grid the gain is all in the rectum (mean \RectMeanEasy\ to \RectMeanCertFive~Gy); the bladder does not change (V30 \BladVthirtyCertFive\%).
 \item With finer angles the bladder improves too: its mean drops from \BladMeanEasy\ to \BladMeanCertFiveB~Gy on the 18$^\circ$ grid, \BladMeanBestFive~Gy with 5 free beams and \BladMeanBestSix~Gy with 6.
 \item Tumour coverage is the same in every plan (D95 $\ge$ 68~Gy), so the gain is not bought with a weaker treatment.
-\item The reason is the front-back axis, where the bladder lies in the beam's path. In the easy plan the 0$^\circ$ beam alone gives half of the bladder's mean dose (15.5 of 31.3~Gy) but only 12\% of the tumour's: 1.8~Gy to the bladder per Gy to the tumour, against 0.2 to 0.35 for the other four beams. The 36$^\circ$ grid drops that beam but relies on the opposite one, 180$^\circ$, which is almost as bad (1.4), so the bladder gains nothing. With free angles the search avoids the axis: it uses 172$^\circ$ and 190$^\circ$ at 0.55 and 0.7 and delivers most of the tumour dose from the sides.
+\item The reason is the front-back axis, where the bladder lies in the beam's path. In the easy plan the 0$^\circ$ beam alone gives half of the bladder's mean dose (15.5 of 31.3~Gy) but only 12\% of the tumour's: 1.8~Gy to the bladder per Gy to the tumour, against 0.2 to 0.35 for the other four beams. The 36$^\circ$ grid drops that beam but relies on the opposite one, 180$^\circ$, which is almost as bad (1.4), so the bladder gains nothing. With free angles the search steps off the exact axis: it uses 172$^\circ$ and 190$^\circ$ at 0.55 and 0.7 and delivers most of the tumour dose from the sides.
+\item The bladder gain is not uniform. It comes from the upper bladder, where most of the organ is. Next to the centre of PTV$_{68}$ the best 5 beams give the bladder slightly more dose than the easy plan (Fig.~\ref{fig:maps}).
 \end{itemize}
-
-\paragraph{The dose-volume goals.}
-The project brief asks for rectum V50 $\le50\%$ and bladder V30 $\le30\%$. The easy plan fails the second (\BladVthirtyEasy\%), and the best 5-beam plan just misses it (\BladVthirtyBestFive\%). The 6-beam plan meets both (\RectVfiftyBestSix\% and \BladVthirtyBestSix\%).
-This settles the dose-volume MILP for those 6 beams. Its feasible set is contained in that of the LP, so an LP optimum that already satisfies (\ref{eq:dvc}) is also the MILP's optimum. For these beams the hard clinical constraints cost nothing, and no binary variables are needed to prove it.
 
 Fig.~\ref{fig:tradeoff} shows the trade-off, Fig.~\ref{fig:dvh} the dose-volume histograms and Fig.~\ref{fig:maps} the dose maps.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.78\textwidth]{figs/fig_tradeoff.pdf}
-\caption{Rectum mean dose against bladder V30 for the five plans; the dashed line is the brief's 30\% limit.}
+\includegraphics[width=0.66\textwidth]{figs/fig_tradeoff.pdf}
+\caption{Rectum mean dose against bladder V30 for the five plans, both outside the targets; the dashed line is the brief's 30\% limit.}
 \label{fig:tradeoff}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=\textwidth]{figs/dvh.png}
-\caption{Dose-volume histograms of rectum, bladder and PTV$_{68}$ for the plans in Table~\ref{tab:compare}. Better beams pull the organ curves down while PTV$_{68}$ coverage is unchanged.}
+\includegraphics[width=\textwidth]{figs/fig_dvh.pdf}
+\caption{Dose-volume histograms for the plans in Table~\ref{tab:compare} (organs outside the targets). A curve below the red marker meets the goal. Better beams pull the organ curves down while the coverage of PTV$_{68}$ is unchanged.}
 \label{fig:dvh}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{figs/dose_maps.png}
-\caption{Dose in the slice through the centre of PTV$_{68}$ (front of the patient at the top). Bottom row: difference from the easy plan (blue: less dose, red: more). The chosen beams take dose away from the front, where the bladder is, and put it through the sides.}
+\includegraphics[width=\textwidth]{figs/fig_dose.pdf}
+\caption{Dose in two slices, front of the patient at the top. Arrows show where each beam enters; thicker means more intensity. In the upper slice, through the bladder (slice 44), the mean bladder dose falls from 32.2 to 18.0~Gy with the best 5 beams, mainly because no beam enters from the front any more. In the lower slice, at the centre of PTV$_{68}$ (slice 57), it rises from 46.2 to 52.3~Gy. Little of the bladder is there.}
 \label{fig:maps}
 \end{figure}
+
+\subsection{The dose-volume goals of the brief}\label{sec:goals}
+The brief asks for rectum V50 $\le50\%$ and bladder V30 $\le30\%$. It does not say whether the organ voxels inside the targets count, and for the bladder the answer decides the result.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Rectum.} Every plan meets the goal easily either way, even the easy plan (\RectVfiftyEasy\% outside the targets, \WRectEasy\% for the whole organ). This goal does not separate the plans.
+\item \textbf{Bladder outside the targets.} The easy plan fails (\OBladEasy\%), the best 5 beams just miss (\OBladBestFive\%) and the best 6 beams meet the goal (\OBladBestSix\%). For those 6 beams this settles the dose-volume MILP: its feasible set is contained in that of the LP, so an LP optimum that already satisfies (\ref{eq:dvc}) is also optimal for the MILP. Here the constraint costs nothing.
+\item \textbf{Whole bladder.} No plan of Table~\ref{tab:compare} meets the goal; the best 6 beams give \WBladBestSix\%. The 1,888 voxels inside the targets are always above 30~Gy and already use up 16.3 of the 30 percentage points.
+\end{itemize}
+
+\paragraph{How close can the whole bladder get?}
+We studied this on the best 6 beams. The goal leaves room for \BgAllowed\ voxels above 30~Gy outside the targets, where the LP optimum has 2,704.
+
+\emph{A proven floor.} For each of those 2,704 voxels we minimised its own dose subject to the coverage and cap constraints on the voxels near it. This is a relaxation, so if the minimum is above 30~Gy the voxel is hot in every feasible plan. It holds for \BgForced\ voxels. The smallest total excess over 30~Gy on the other voxels is another LP, and since one voxel can exceed by at most 44.8~Gy, it adds at least 149 more. So at least \BgFloorHot\ outside voxels are hot and the whole-bladder V30 is \textbf{at least \BgFloor\%}. As elsewhere, the bounds are recomputed from the multipliers.
+
+\emph{Plans.} We exempt the allowed number of voxels, charge the excess of the others, solve, choose the exempt voxels again from the new doses and repeat; then we cap all non-exempt voxels at 30~Gy and solve the exact LP (Table~\ref{tab:bladder}, Fig.~\ref{fig:bladder}).
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Limit on whole-bladder V30 & Reached, whole & Reached, outside targets & Objective & Price\\
+\midrule
+\tabinput{bladder_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Cost of a limit on the whole-bladder V30, best 6 beams. Each plan is feasible and checked by the independent program; objectives are the best found, so the true price may be lower. Voxels within $10^{-6}$ (relative) of 30~Gy count as 30~Gy.}
+\label{tab:bladder}
+\end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{figs/fig_bladder.pdf}
+\caption{Whole-bladder V30 against the objective for the best 6 beams: plans reached (dots), the range that is still open (grey) and the range proven impossible (red).}
+\label{fig:bladder}
+\end{figure}
+The first step down is cheap (+\BgFirstPrice\% for \BgFirstLimit\%) and the price then rises quickly. Our heuristic found no plan at \BgFailed\%. The lowest reachable whole-bladder V30 for these beams therefore lies in [\BgFloor\%, \BgTight\%]: \textbf{whether 30\% can be reached is still open, and we found no plan close to it}. More than half of the allowance is gone before any beam is chosen, because the target overlaps the bladder.
 
 \subsection{Rectal dose-volume limit}\label{sec:dvc}
 The exact model (\ref{eq:dvc}) for the rectum never produced a feasible plan, so we used LP-based heuristics: fix-and-resolve (allow the $\lfloor\alpha|R|\rfloor$ hottest rectal voxels to exceed 50~Gy, cap the rest, re-solve) and an elastic swap search. Their plans are feasible, so their objectives are upper bounds, not optima.
@@ -373,7 +499,7 @@ tightest reached & \DvcEquiLimit\% & \DvcEquiObj & +\DvcEquiPrice\% & --- \\
 \label{tab:dvc}
 \end{table}
 
-\begin{itemize}\itemsep0pt
+\begin{itemize}[itemsep=1pt,topsep=2pt]
 \item \textbf{A moderate limit is cheap.} On the best 5 beams, going from \DvcBestFree\% to 12.5\% costs about 3\%. Beyond that the price climbs steeply: \DvcTightVfifty\% costs \DvcTightPrice\%.
 \item \textbf{Beams matter more than the limit.} The best 5 beams at 12.5\% score far better than the equispaced beams with no limit at all.
 \item \textbf{What is still open.} The lowest reachable V50 lies in [\VFloor\%, \DvcEquiLimit\%] for the equispaced beams and in [\VFloorBest\%, \DvcTightVfifty\%] for the best 5. Failing to go lower is a failure of the heuristic, not a proof that it cannot be done.
@@ -382,12 +508,33 @@ tightest reached & \DvcEquiLimit\% & \DvcEquiObj & +\DvcEquiPrice\% & --- \\
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.82\textwidth]{figs/dvc_tradeoff.png}
+\includegraphics[width=0.78\textwidth]{figs/fig_dvc.pdf}
 \caption{Objective against the rectal V50 reached, for three beam sets; tighter limits are to the right.}
 \label{fig:dvc}
 \end{figure}
 
-\subsection{Price of realism}
+\subsection{Do the conclusions depend on the weights?}\label{sec:weights}
+The weights (1, 0.6, 0.6) on rectum, bladder and body are a choice. We solved the main beam sets again with four other weightings, and for each one we also solved all 252 five-beam subsets of the 36$^\circ$ grid, so the best grid beams are proven every time (Table~\ref{tab:weights}).
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Weights & Easy & 20$^\circ$ & Proven 5 & Best found 5 & Best found 6 & Proven best 5 beams,\\
+(rectum, bladder, body) & & rotation & (18$^\circ$) & (against easy) & (against easy) & 36$^\circ$ grid\\
+\midrule
+\tabinput{weight_rows.tex}
+\bottomrule
+\end{tabular}
+\caption{Optimal objective of fixed beam sets under other weights. The beam sets in columns 2 to 6 were chosen for the first row; only the last column is chosen again for each weighting. Compare within a row: the objective itself changes between rows.}
+\label{tab:weights}
+\end{table}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{The gain is robust.} Although they were chosen for the first weighting, the best-found 5 beams stay \WGainMinEasy\% to \WGainMaxEasy\% better than the easy plan and \WGainMinRot\% to \WGainMaxRot\% better than the 20$^\circ$ rotation under every weighting.
+\item \textbf{The exact beams are not.} On the 36$^\circ$ grid the proven best set stays the same when the rectum or body weight is doubled. When the bladder counts more (weights 1, 1.2, 0.6 and 1, 1, 1) it becomes 72, 144, 180, 216, 288: the easy plan with its 0$^\circ$ beam, the worst one for the bladder, replaced by 180$^\circ$. Keeping the old grid set would cost 2.0\% and 1.2\% there.
+\item \textbf{The margin over the best rotation depends on them.} It shrinks when the bladder counts more, and with a doubled bladder weight the 18$^\circ$-grid set (58.41) is slightly worse than the rotation (58.24). The chosen sets were not re-optimised for the new weights, so these margins are what is left, not the best possible.
+\end{itemize}
+
+\subsection{Price of realism}\label{sec:price}
 \begin{table}[H]
 \centering\small
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xl@{}}
@@ -405,26 +552,28 @@ Proven, 18$^\circ$ grid & \PctFiveCertB\\
 Best found, 2$^\circ$ angles & \PctFiveBest\\
 Best found, against the best rotation of the equispaced plan & \PctBestFiveVsRot\\
 \midrule
-\multicolumn{2}{@{}l}{\emph{Clinical dose-volume goals of the brief (rectum V50 $\le50\%$, bladder V30 $\le30\%$)}}\\
-Best 6 beams found & 0\% (already met)\\
+\multicolumn{2}{@{}l}{\emph{Bladder limits on the best 6 beams found}}\\
+V30 $\le30\%$ outside the targets & 0\% (already met)\\
+V30 $\le\BgFirstLimit\%$ on the whole bladder & +\BgFirstPrice\%\\
+V30 $\le\BgTight\%$ on the whole bladder (tightest reached) & +\BgTightPrice\%\\
 \bottomrule
 \end{tabularx}
 \caption{Price of each modelling choice, relative to the plan without it.}
 \label{tab:price}
 \end{table}
 
-With the beams fixed, realistic dose rules cost little (under 4\%, until the rectal limit is pushed to its extreme). Having few beams costs much more: using 5 of 10 candidates instead of all 10 adds \RedFiveCertVsAllTen\%. So it pays to spend effort on choosing the beams well.
+With the beams fixed, realistic dose rules cost little (under 5\%, until a dose-volume limit is pushed to its extreme). Having few beams costs much more: using 5 of 10 candidates instead of all 10 adds \RedFiveCertVsAllTen\%. So it pays to spend effort on choosing the beams well.
 The normal-tissue cap matters most when beams are few: earlier uncapped few-beam plans reached 129--189~Gy in normal tissue, and their objectives rose 7--24\% once the cap was imposed. A model without the cap would choose beams that look good only because they dump dose into unprotected tissue.
 Two lessons carry beyond this case. A correct formulation can be useless if its relaxation is weak: the big-M MILP proved nothing in hours, while a few thousand small LPs gave exact answers. And row generation turned a 675,120-row constraint family into about 5,800 rows with optimality still guaranteed.
 
 %==========================================================================================
 \section{Limitations and changes from the brief}\label{sec:limits}
 %==========================================================================================
-\begin{enumerate}\itemsep0pt
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
 \item \textbf{Proofs cover the grids only.} The beam choice is proven optimal on the 36$^\circ$ grid for $K=3\ldots6$ and on the 18$^\circ$ grid for $K=3,4$\ifCertFiveB\ and 5\fi. With free angles we have the best plans found and a lower bound (\GlobalLB), not a proof of optimality.
-\item \textbf{The rectal limit is bracketed, not solved} (Section~\ref{sec:dvc}), and none of our 5-beam plans with a rectal limit meets the bladder goal.
-\item \textbf{Rectal figures are for the rectum outside the targets} (1,643 of 1,764 rectal voxels); the 121 voxels inside the targets receive at least 56~Gy.
-\item \textbf{Fixed weights} (1, 0.6, 0.6) on mean doses. Other weights would choose other beams.
+\item \textbf{The rectal limit is bracketed, not solved} (Section~\ref{sec:dvc}), and so is the whole-bladder goal (Section~\ref{sec:goals}): 30\% is neither reached nor ruled out. None of our 5-beam plans with a rectal limit meets the bladder goal, even outside the targets.
+\item \textbf{Organ figures leave out the voxels inside the targets} (7\% of the rectum, 16\% of the bladder) unless marked ``whole organ''. Whole-organ values are higher (Table~\ref{tab:compare}).
+\item \textbf{Mean-dose objective with chosen weights.} The gain holds under the other weights we tried, but the best beams can change (Section~\ref{sec:weights}). The free-angle search was run for one weighting only.
 \item \textbf{Clinical realism not modelled:} fluence smoothness and deliverability, robustness to set-up error and organ motion, other patients. The numbers belong to this patient; the method does not. Clinical IMRT usually uses 5--9 beams or arcs.
 \end{enumerate}
 
@@ -439,7 +588,7 @@ $x_{\max}$ & $50\times68=3{,}400$ & 13,600 & 3,400 binds at 78 beamlets (+4.7\%)
 Hard problem & dose-volume MILP & beam selection by enumeration; rectal limit by heuristics & the dose-volume MILP found no feasible point; the beam MILP's bound never moved\\
 Candidate beams & every 20$^\circ$ or 10$^\circ$ & 36$^\circ$, 18$^\circ$, then free 2$^\circ$ & grids contain the easy plan's beams\\
 Rectum limit & V50 $\le50\%$ & $\le17\%$, then down to \DvcTightVfifty\% & 50\% was already met\\
-Bladder limit & V30 $\le30\%$ & not imposed, reported & met by the 6-beam plan anyway\\
+Bladder limit & V30 $\le30\%$ & reported for all plans; imposed on the best 6 beams & met outside the targets, not for the whole bladder (Section~\ref{sec:goals})\\
 Solver & HiGHS via SciPy & plus \texttt{highspy} & re-solves after adding rows\\
 \bottomrule
 \end{tabularx}
@@ -450,24 +599,32 @@ Solver & HiGHS via SciPy & plus \texttt{highspy} & re-solves after adding rows\\
 %==========================================================================================
 \section{Conclusion}
 %==========================================================================================
-\begin{itemize}\itemsep0pt
+\begin{itemize}[itemsep=1pt,topsep=2pt]
 \item \textbf{Easy problem.} The 5-beam LP costs \ObjEasy; protecting all normal tissue costs 1.37\% and removes 125~Gy hot spots, using about 5,800 generated rows instead of 675,120.
 \item \textbf{Hard problem.} Choosing 5 beams lowers the objective by \RedFiveCertB\% with proof on the 18$^\circ$ grid and by \RedFiveBest\% in the best plan found, which is \GainFiveRot\% better than the best rotation of the equispaced beams.
-\item \textbf{Six beams} reach \ObjSixBest\ and meet both dose-volume goals of the project brief at no extra cost. The easy plan fails the bladder goal (\BladVthirtyEasy\% against 30\%).
+\item \textbf{Six beams} reach \ObjSixBest, \GainSixRot\% better than the best six equispaced beams. They meet the bladder goal outside the targets (\OBladBestSix\%) but not for the whole bladder (\WBladBestSix\%), where the best value reachable with these beams is proven to be at least \BgFloor\% and we reached \BgTight\%.
+\item \textbf{Weights.} Under four other weightings the best 5 beams stay \WGainMinEasy--\WGainMaxEasy\% better than the easy plan.
 \item \textbf{Limit of what is possible.} No plan on these 180 angles can score below \GlobalLB.
 \item \textbf{Method.} The textbook MILP proved nothing in hours; splitting the problem into LPs, with bounds that discard many beam sets at once, gave proofs on both grids.
 \end{itemize}
-Next steps: a tighter bound that respects the beam budget, the bladder limit inside the rectal-limit model, and more patients and weights.
+Next steps: a lower bound that respects the beam budget, choosing the beams with the whole-bladder goal as a constraint, and more patients.
 
 \section*{Code and reproducibility}
 \begingroup\raggedright
-All code is at \url{https://github.com/Panavdoesstuff/optimising_radiation_therapy}. The CORT data (about 2~GB) is not committed; set \texttt{CORT\_DATA\_ROOT} and install with \texttt{pip install -r requirements.txt}. Tests: \texttt{python -m pytest tests}.
+The submitted ZIP holds all code, saved plans and result files; the repository is \url{https://github.com/Panavdoesstuff/optimising_radiation_therapy}. The CORT data (about 2~GB) is not committed; set \texttt{CORT\_DATA\_ROOT} and install with \texttt{pip install -r requirements.txt}. To test, run \texttt{python -m pytest tests}.
 Most numbers in this report are generated from the result files; \texttt{sh report/build.sh} rebuilds the PDF.
 The model and solvers are in \texttt{src/}, the runs in \texttt{scripts/} (numbered in order), and the saved plans and evaluation records in \texttt{results/}. The README lists the main files.
 \endgroup
 
 \begin{thebibliography}{9}
 \bibitem{cort} D. Craft, M. Bangert, T. Long, D. Papp and J. Unkelbach. Shared data for intensity modulated radiation therapy (IMRT) optimization research: the CORT dataset. \emph{GigaScience} 3:37, 2014. Data: GigaDB 100110.
+\bibitem{ehrgott} M. Ehrgott, \c{C}. G\"uler, H. W. Hamacher and L. Shao. Mathematical optimization in intensity modulated radiation therapy. \emph{4OR} 6(3):199--262, 2008.
+\bibitem{romeijn} H. E. Romeijn, R. K. Ahuja, J. F. Dempsey and A. Kumar. A new linear programming approach to radiation therapy treatment planning problems. \emph{Operations Research} 54(2):201--216, 2006.
+\bibitem{bortfeld} T. Bortfeld and W. Schlegel. Optimization of beam orientations in radiation therapy: some theoretical considerations. \emph{Physics in Medicine and Biology} 38(2):291--304, 1993.
+\bibitem{lee} E. K. Lee, T. Fox and I. Crocker. Integer programming applied to intensity-modulated radiation therapy treatment planning. \emph{Annals of Operations Research} 119:165--181, 2003.
+\bibitem{aleman} D. M. Aleman, A. Kumar, R. K. Ahuja, H. E. Romeijn and J. F. Dempsey. Neighborhood search approaches to beam orientation optimization in intensity modulated radiation therapy treatment planning. \emph{Journal of Global Optimization} 42(4):587--607, 2008.
+\bibitem{bertsimas} D. Bertsimas, V. Cacchiani, D. Craft and O. Nohadani. A hybrid approach to beam angle optimization in intensity-modulated radiation therapy. \emph{Computers \& Operations Research} 40(9):2187--2197, 2013.
+\bibitem{highs} Q. Huangfu and J. A. J. Hall. Parallelizing the dual revised simplex method. \emph{Mathematical Programming Computation} 10(1):119--142, 2018.
 \end{thebibliography}
 
 \end{document}

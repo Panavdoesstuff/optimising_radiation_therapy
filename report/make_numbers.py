@@ -351,6 +351,41 @@ for tag, label, path, ang in PL:
                   rect_mean=M[f"RectMean{tag}"], bladder_V30=M[f"BladVthirty{tag}"], rect_V50=M[f"RectVfifty{tag}"],
                   bladder_mean=M[f"BladMean{tag}"])
 
+# whole-organ figures (including the voxels inside the targets), scripts/15_weights_and_organs.py
+for r in csv.DictReader(open(R / "whole_organ_metrics.csv")):
+    if r["plan"].startswith("BestSixLimit"):
+        continue
+    mac("WRect" + r["plan"], f"{100 * float(r['Rectum_V50_whole']):.1f}")
+    mac("WBlad" + r["plan"], f"{100 * float(r['Bladder_V30_whole']):.1f}")
+    mac("OBlad" + r["plan"], f"{100 * float(r['Bladder_V30_outside']):.1f}")
+
+# whole-bladder goal on the best 6 beams (scripts/16, 17) and other objective weights (scripts/15)
+RB = IM / "robust"
+bg = jload(RB / "bladder_goal_K6.json"); bf = jload(RB / "bladder_floor_K6.json")
+mac("BgForced", f"{bf['forced']:,}"); mac("BgFloorHot", f"{bf['floor_hot']:,}"); mac("BgFloor", f"{int(1000 * bf['floor_V30_whole']) / 10:.1f}")
+mac("BgAllowed", f"{bf['allowed_by_goal']:,}"); mac("BgFree", f"{100 * bg['free_V30_whole']:.1f}")
+bg_rows = [f"no limit & {100 * bg['free_V30_whole']:.1f}\\% & {100 * bg['free_hot'] / 9708:.1f}\\% & {bg['free_objective']:.3f} & --- \\\\"]
+reached = [(float(k), v) for k, v in sorted(bg["limits"].items(), reverse=True) if v["reached"]]
+for k, v in reached:
+    bg_rows.append(f"{100 * k:g}\\% & {100 * v['V30_whole']:.1f}\\% & {100 * v['V30_outside']:.1f}\\% & {v['objective']:.3f} & +{v['price_pct']:.1f}\\% \\\\")
+(OUT / "bladder_rows.tex").write_text("\n".join(bg_rows) + "\n")
+mac("BgFirstLimit", f"{100 * reached[0][0]:g}"); mac("BgFirstPrice", f"{reached[0][1]['price_pct']:.1f}")
+mac("BgTight", f"{100 * reached[-1][1]['V30_whole']:.1f}"); mac("BgTightPrice", f"{reached[-1][1]['price_pct']:.1f}")
+failed = [float(k) for k, v in bg["limits"].items() if not v["reached"]]
+mac("BgFailed", f"{100 * max(failed):g}" if failed else todo("no failed limit recorded"))
+W8 = jload(RB / "weights.json"); wrows = []; gains = []
+for c, lab in (("base", "1, 0.6, 0.6 (used)"), ("rectum2", "2, 0.6, 0.6"), ("bladder2", "1, 1.2, 0.6"), ("body2", "1, 0.6, 1.2"), ("equal", "1, 1, 1")):
+    q = W8[c]; o = {k: q[k]["objective"] for k in ("easy", "rotation", "cert18", "best5", "best6")}; g = q["grid36"]
+    assert g["unresolved"] == 0
+    pc = lambda v: f"$-${100 * (1 - v / o['easy']):.1f}\\%"
+    gains.append((1 - o["best5"] / o["easy"], 1 - o["best5"] / o["rotation"]))
+    wrows.append(f"{lab} & {o['easy']:.2f} & {o['rotation']:.2f} & {o['cert18']:.2f} & {o['best5']:.2f} ({pc(o['best5'])}) & {o['best6']:.2f} ({pc(o['best6'])}) & {', '.join(map(str, g['best']['angles']))} \\\\")
+(OUT / "weight_rows.tex").write_text("\n".join(wrows) + "\n")
+for n, k in (("Easy", 0), ("Rot", 1)):
+    mac("WGainMin" + n, f"{100 * min(x[k] for x in gains):.1f}"); mac("WGainMax" + n, f"{100 * max(x[k] for x in gains):.1f}")
+mac("WSameGrid", sum(W8[c]["grid36"]["best"]["angles"] == list(cert36[5][1]) for c in ("rectum2", "bladder2", "body2", "equal")))
+J["weights"] = {c: {k: W8[c][k]["objective"] for k in ("easy", "rotation", "cert18", "best5", "best6")} for c in ("base", "rectum2", "bladder2", "body2", "equal")}
+
 # per-beam table: one block per plan, one column per beam
 lines = []
 for tag, label, path, ang in PL:

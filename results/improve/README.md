@@ -14,6 +14,7 @@ grid with `src/verify.py`. "Certified" means every subset was resolved; everythi
 | `global/` | `09a_global_search.py`, `src/global_search.py` | round 3 free-angle search: K=4 → 47.716, K=5 41.632 unchanged, K=6 → 37.285, K=7 → 35.028; equispaced rotations (`baselines.json`) |
 | `cert18b/` | `09b_*.py`, `13_check_certificate.py` | K=5 proven on the 18° grid at 44.203 (15,504 subsets, 0 unresolved) |
 | `dvc3/` | `09c_*.py`, `src/dvc3.py`, `src/globalbound.py`, `11_`, `12_check_*.py` | rectal limit on the best 5 beams down to 12.11%; V50 floor 4.87%; lower bound 29.548 over all 180 beams |
+| `robust/` | `15_`, `16_`, `17_*.py` | other objective weights (with the 36° grid proven again for each); whole-bladder V30 limit on the best 6 beams (best 36.0%, proven floor 26.8%) |
 
 ## cert18b: method
 An LP on a larger beam set is a relaxation of the LP on each of its subsets. If the reduced LP on a set S of 6–8 beams exceeds

@@ -16,7 +16,7 @@
  },
  "pruned_sets": 2740,
  "smallest_bound": 44.203968405367135,
- "rechecked": 16,
+ "rechecked": 60,
  "recheck_failures": 0,
  "certified": true
 }

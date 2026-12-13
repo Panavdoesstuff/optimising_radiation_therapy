@@ -20,8 +20,8 @@ Course project by Panav R G and Karthik Annadurai, Optimisation (AIT 203).
 |---|---|---|---|
 | Easy: 5 equispaced beams | 52.534 | | proven optimal (LP) |
 | Hard: best 5 beams on the 18° grid | 44.203 | −15.9% | proven optimal |
-| Hard: best 5 beams, any of 180 angles | 41.632 | −20.8% | best found |
-| Hard: best 6 beams, any of 180 angles | 37.285 | −29.0% | best found |
+| Hard: best 5 beams, any of 180 angles | 41.632 | −20.8% (−9.1% vs the best rotation) | best found |
+| Hard: best 6 beams, any of 180 angles | 37.285 | −29.0% (−25.1% vs the best 6 equispaced beams) | best found |
 | Any plan on these angles | ≥ 29.548 | | proven lower bound |
 
 ## The two problems
@@ -39,6 +39,9 @@ Course project by Panav R G and Karthik Annadurai, Optimisation (AIT 203).
   **−29.0%** (6 beams); their angles are best found, not proven optimal. No plan on these angles can score below 29.548 (proven).
 - **Realism on fixed beams:** a rectal dose-volume limit (≤17% of the rectum above 50 Gy) by
   fix-and-resolve, bracketed by the LP, plus a provable floor on how far that limit can go.
+- **Clinical goals and weights (`results/improve/robust/`):** the best 6 beams meet the bladder goal (V30 ≤ 30%) outside the targets
+  (27.9%) but not for the whole bladder (39.6%; best plan 36.0%, proven floor 26.8%). The gain over the easy plan stays at 19–21%
+  under five weightings.
 
 Rebuild the report with `sh report/build.sh` (needs `tectonic`).
 
@@ -72,6 +75,9 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 | `scripts/08_final_figures.py` | Re-verifies the headline plans, makes Fig 7–11 and `final_comparison.csv` | ~3 min |
 | `scripts/10_independent_check.py` … `13_check_certificate.py` | Independent checks that import nothing from `src/`: plans and LP optimality (10), the all-angle bound (11), the rectal V50 floor (12), the K=5 certificate (13) | minutes to ~30 min |
 | `scripts/14_beam_contributions.py` | Organ and tumour dose per beam of the main plans | ~1 min |
+| `scripts/15_weights_and_organs.py` | `organs`: dose-volume figures on whole organs; `weights`: main beam sets and the full 36° enumeration under other weights | 1 min / ~2 h |
+| `scripts/16_whole_bladder_goal.py`, `17_whole_bladder_floor.py` | Whole-bladder V30 limit on fixed beams: best plans found, and a proven floor | ~2 h / 15 min |
+| `scripts/18_report_figures.py` | Dose maps with beam directions and DVHs for the report, from saved plans | 1 min |
 | `scripts/04_analysis.py` | Figures and tables from saved solutions | ~5 min |
 | `scripts/05_verify_all.py` | Re-verifies every saved plan on the full grid → `verification_summary.csv` | ~5 min |
 | `.venv/bin/python -m pytest tests` | Loader tests (TG119) + synthetic tests (row generation, MILP relaxation, voxel floor) | <10 s |
@@ -82,6 +88,8 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 |---|---|
 | `SUMMARY.md` | Findings, numbers, limitations, changes from the brief |
 | `sanity_checks.csv` | Published vs computed numbers |
+| `bladder_by_slice.csv` | Mean bladder dose per slice for the main plans |
+| `whole_organ_metrics.csv` | Rectum V50 and bladder V30 with and without the voxels inside the targets |
 | `results.json` | Parameters, solver status and verification for the main plans |
 | `enum/K{3..6}.jsonl`, `enum/best_K*.npz` | Every enumerated subset (objective, verification) and the optimum per K |
 | `bao_sweep.json` | Capped MILP sweep K=3..5 (bounds, gaps) |

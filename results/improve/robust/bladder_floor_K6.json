@@ -1,0 +1,20 @@
+{
+ "angles": [
+  84,
+  112,
+  130,
+  172,
+  190,
+  238
+ ],
+ "inside_targets": 1888,
+ "forced": 1075,
+ "excess_bound": 6633.4310712324,
+ "extra": 149,
+ "floor_hot": 1224,
+ "floor_V30_outside": 0.1260815822002472,
+ "floor_V30_whole": 0.2683684028975509,
+ "allowed_by_goal": 1590,
+ "goal_impossible": false,
+ "lps": 2704
+}
