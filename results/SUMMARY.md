@@ -2,8 +2,7 @@
 
 Group: Panav RG, Karthik Annadurai. Every number below comes from a file in `results/`, and every
 plan quoted was re-verified against freshly loaded full-grid dose matrices (`src/verify.py`: coverage,
-every dose cap including all 675,120 body voxels, recomputed objective). The first summary is kept
-as `SUMMARY_v1.md`; this one covers all three optimisation rounds (`results/improve/`). The report is `report/IMRT_Final_Report.pdf`.
+every dose cap including all 675,120 body voxels, recomputed objective). This page covers all three optimisation rounds (`results/improve/`). The report is `report/IMRT_Final_Report.pdf`.
 
 ## The story in four claims
 

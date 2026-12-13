@@ -6,7 +6,7 @@ Heuristic, NOT certified. No valid lower bound is known for the full 180-angle p
 - Each candidate beam set is an exact LP (all-row generation, `hard_bao.rowgen_active`, body cap 74.8 Gy
   converged on the full grid), seeded with the saved body-row pool. A fresh reduced matrix is built for
   exactly the K beams per evaluation (~0.06 s per beam load), so no large union matrix is needed
-  (about 0.7 GB per worker). Code: `src/fine_search.py`, `scripts/06c_fine_search.py`, `scripts/06c_finalize.py`.
+  (about 0.7 GB per worker). Code: `src/fine_search.py`, `scripts/early_rounds/06c_fine_search.py`, `scripts/early_rounds/06c_finalize.py`.
 - Coordinate descent, best improvement per sweep: every beam shifted by -14,-10,-8,-6,-4,-2,+2,...,+10,+14 deg
   (all candidate sets of a sweep solved in parallel, 3 workers), take the best, repeat until no move helps.
   After a local optimum, perturbation restarts (two beams moved at once) while time lasts.
@@ -45,6 +45,6 @@ Both K=4 and K=5 improved most by moving the beams near 180 to ~172-174 and the 
 - Because of the budget, only K=5 reached a true local optimum; K=4, 6 and 3 are time-limited and can likely be improved
   further (K=4 was still gaining ~0.2-2.7 per sweep). `search_K4.json` is from the second run; `search_K4_run1.json` is the first.
   The "local optimum" line in K3/K4/K6 logs is printed when the time budget ends, not only on true convergence.
-- An accidental duplicate launch at the start (two copies writing the same cache) was killed and restarted; `K5_aborted_dup.log` is its log. The cache
+- An accidental duplicate launch at the start (two copies writing the same cache) was killed and restarted. The cache
   remains valid (each line is an independent exact LP result; duplicates are harmless).
 - Beam-start perturbations from far points need ~3 sweeps of ~13 min, so few restarts were possible.

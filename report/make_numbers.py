@@ -248,7 +248,7 @@ if glb:
     mac("GapFiveToLB", f"{(best[5]['obj'] / glb - 1) * 100:.0f}")
     mac("GapSixToLB", f"{(best[6]['obj'] / glb - 1) * 100:.0f}")
 
-# ------------------------------------------------------------------ rectal limit (fixed plans from rounds 1-2; see LEAD in main.tex)
+# ------------------------------------------------------------------ rectal limit (fixed plans from rounds 1-2)
 floor = 0.012172854534388313
 fn = jload(IM / "dvc" / "floor_new.json")
 if fn and fn.get("V_floor"):

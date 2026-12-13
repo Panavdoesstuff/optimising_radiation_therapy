@@ -1,0 +1,61 @@
+Headline lines of the round-3 search logs, in run order (run1 to run7). Every evaluation is in evals.jsonl.
+# run1
+=== stage K=5 55.0 min; incumbent (41.632167860358685, (90, 126, 172, 190, 240))
+=== end K=5 best (41.632167860358685, (90, 126, 172, 190, 240)) new LPs 72 pruned 506
+=== stage K=6 50.0 min; incumbent (37.73592844702328, (84, 130, 172, 192, 238, 288))
+# run2
+=== stage K=5 40.0 min; incumbent (41.632167860358685, (90, 126, 172, 190, 240))
+=== end K=5 best (41.632167860358685, (90, 126, 172, 190, 240)) new LPs 8 pruned 385
+=== stage K=6 35.0 min; incumbent (37.73592844702328, (84, 130, 172, 192, 238, 288))
+=== end K=6 best (37.409728943910935, (84, 110, 130, 172, 192, 238)) new LPs 24 pruned 602
+=== stage K=7 25.0 min; incumbent (38.68163337007637, (38, 90, 140, 192, 244, 296, 346))
+=== end K=7 best (35.19343665984015, (72, 110, 130, 172, 192, 238, 270)) new LPs 68 pruned 652
+=== stage K=4 15.0 min; incumbent (47.716780044686885, (62, 122, 174, 270))
+=== end K=4 best (47.716780044686885, (62, 122, 174, 270)) new LPs 71 pruned 917
+=== stage K=3 10.0 min; incumbent (60.180608515686906, (86, 186, 272))
+=== end K=3 best (60.180608515686906, (86, 186, 272)) new LPs 74 pruned 1170
+=== stage K=5 20.0 min; incumbent (41.632167860358685, (90, 126, 172, 190, 240))
+# run3
+=== stage K=6 13.0 min; incumbent (37.409728943910935, (84, 110, 130, 172, 192, 238))
+=== end K=6 best (37.36163722922612, (84, 112, 130, 172, 192, 238)) new LPs 7 pruned 82
+=== stage K=5 10.0 min; incumbent (41.632167860358685, (90, 126, 172, 190, 240))
+# run4
+=== stage K=6 14.0 min; incumbent (37.36163722922612, (84, 112, 130, 172, 192, 238))
+=== end K=6 best (37.36163722922612, (84, 112, 130, 172, 192, 238)) new LPs 0 pruned 126
+# run5
+=== stage K=6 45.0 min; incumbent (37.36163722922612, (84, 112, 130, 172, 192, 238))
+=== end K=6 best (37.28489019067168, (84, 112, 130, 172, 190, 238)) new LPs 3 pruned 446
+=== stage K=7 40.0 min; incumbent (35.19343665984015, (72, 110, 130, 172, 192, 238, 270))
+=== end K=7 best (35.11793086531572, (72, 110, 130, 172, 192, 236, 270)) new LPs 41 pruned 712
+=== stage K=5 40.0 min; incumbent (41.632167860358685, (90, 126, 172, 190, 240))
+=== end K=5 best (41.632167860358685, (90, 126, 172, 190, 240)) new LPs 49 pruned 1309
+=== full single-replacement K=6 60.0 min; incumbent 37.28489019067168 [84, 112, 130, 172, 190, 238]
+=== full K=6 [84, 112, 130, 172, 190, 238] 37.284890191: CONVERGED, no single replacement improves
+=== full single-replacement K=5 60.0 min; incumbent 41.632167860358685 [90, 126, 172, 190, 240]
+=== full K=5 [90, 126, 172, 190, 240] 41.632167860: CONVERGED, no single replacement improves
+=== full single-replacement K=7 60.0 min; incumbent 35.11793086531572 [72, 110, 130, 172, 192, 236, 270]
+=== full K=7 TIME OUT after 640 of 1203
+=== full single-replacement K=4 20.0 min; incumbent 47.716780044686885 [62, 122, 174, 270]
+=== full K=4 [62, 122, 174, 270] 47.716780045: CONVERGED, no single replacement improves
+=== full single-replacement K=3 15.0 min; incumbent 60.180608515686906 [86, 186, 272]
+=== full K=3 [86, 186, 272] 60.180608516: 73 unresolved: [[182, 186, 272], [184, 186, 272], [186, 188, 272], [186, 190, 272], [186, 268, 272]]
+# run6
+=== pair moves K=5 60.0 min; incumbent 41.632167860358685 [90, 126, 172, 190, 240]
+=== pair K=5 [90, 126, 172, 190, 240] 41.632167860: CONVERGED, no single or two-beam move improves
+=== pair moves K=6 60.0 min; incumbent 37.28489019067168 [84, 112, 130, 172, 190, 238]
+=== pair K=6 [84, 112, 130, 172, 190, 238] 37.284890191: CONVERGED, no single or two-beam move improves
+=== full single-replacement K=7 90.0 min; incumbent 35.02789678646979 [74, 112, 130, 172, 190, 236, 270]
+=== full K=7 [74, 112, 130, 172, 190, 236, 270] 35.027896786: CONVERGED, no single replacement improves
+=== pair moves K=7 60.0 min; incumbent 35.02789678646979 [74, 112, 130, 172, 190, 236, 270]
+=== pair K=7 [74, 112, 130, 172, 190, 236, 270] 35.027896786: CONVERGED, no single or two-beam move improves
+=== pair moves K=4 20.0 min; incumbent 47.716780044686885 [62, 122, 174, 270]
+=== pair K=4 [62, 118, 178, 268] 47.715832415: TIME OUT
+=== full single-replacement K=6 60.0 min; incumbent 37.28489019067168 [84, 112, 130, 172, 190, 238]
+=== full K=6 [84, 112, 130, 172, 190, 238] 37.284890191: CONVERGED, no single replacement improves
+# run7
+=== pair moves K=4 60.0 min; incumbent 47.715832414793894 [62, 118, 178, 268]
+=== pair K=4 [62, 118, 178, 268] 47.715832415: CONVERGED, no single or two-beam move improves
+=== full single-replacement K=4 60.0 min; incumbent 47.715832414793894 [62, 118, 178, 268]
+=== full K=4 [62, 118, 178, 268] 47.715832415: CONVERGED, no single replacement improves
+=== full single-replacement K=3 30.0 min; incumbent 60.180608515686906 [86, 186, 272]
+=== full K=3 [86, 186, 272] 60.180608516: 70 unresolved: [[182, 186, 272], [184, 186, 272], [186, 188, 272], [186, 190, 272], [186, 268, 272]]

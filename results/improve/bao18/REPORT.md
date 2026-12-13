@@ -15,19 +15,19 @@ Every plan below was re-verified on the full grid with `src/verify.py` (all chec
 Gap = (objective - 32.67) / objective. Max body dose 74.8 Gy in all four plans. Plans: `best_K3_enum.npz`,
 `best_K4_search.npz`, `best_K5_search.npz`, `best_K6_search.npz` (x and angles).
 
-## 1. K=3 certificate (`scripts/06a_enumerate18.py`, `K3.jsonl`)
+## 1. K=3 certificate (`scripts/early_rounds/06a_enumerate18.py`, `K3.jsonl`)
 All C(20,3)=1140 subsets were processed: 1042 pruned, 98 infeasible, 0 solved-with-cutoff, **0 unresolved**.
 - Infeasible: the reduced LP (a relaxation) is infeasible, so the subset is infeasible.
 - Pruned: a reduced LP (row generation, a relaxation) already had optimum > cutoff 60.789001 (the old best).
   Every pruned subset therefore has true LP value >= its recorded `lb`; the smallest lb is 60.78907 ([90,180,270]).
-- That subset was then solved exactly with no cutoff (`scripts/06a_k3_final.py`, `K3_final.json`): 60.789070,
+- That subset was then solved exactly with no cutoff (`scripts/early_rounds/06a_k3_final.py`, `K3_final.json`): 60.789070,
   verified. So the certified K=3 optimum on the 18-degree grid is **60.7891 at 90, 180, 270**, which confirms the old
   plan; it is zero gap among all subsets (the old value was already optimal).
 - The cutoff was just below the true value (60.789001 vs 60.789070), which is why no subset ended "solved"; this does not affect validity.
 - Caveat: the pruning uses the same row-generation code as 03b (copied into `src/bao_search.py` with a cutoff); the
   first run was interrupted at 777/1140 (process died, apparently killed externally) and resumed from the jsonl.
 
-## 2. K=4,5,6 search (`scripts/06a_search18.py`, `search_cache.jsonl`, `search_log.txt`)
+## 2. K=4,5,6 search (`scripts/early_rounds/06a_search18.py`, `search_cache.jsonl`)
 Steepest descent where a move swaps any one beam for ANY unused candidate (K*(20-K) neighbours per round, evaluated
 in parallel), multi-start. Starts: top-10 36-degree enumeration plans, earlier best plans, 3 best greedy adds
 from the best (K-1) plan, 3 best greedy drops from the certified 36-degree (K+1) plan. Neighbours whose
@@ -52,4 +52,4 @@ K=4 search 82 min wall; K=5 about 1.5 h wall (two attempts, machine load average
 - Per-subset verification: only the reported best plans were verified on the full grid; other subsets are checked by row generation
   against all target/organ rows and the full-grid body cap (as 03b, which also verified every subset).
 - The enumerations ran under heavy machine load from other jobs, so timings are inflated.
-- New files: `src/bao_search.py`, `scripts/06a_enumerate18.py`, `06a_k3_final.py`, `06a_search18.py`, `06a_finalize.py`, this folder.
+- New files: `src/bao_search.py`, `scripts/early_rounds/06a_enumerate18.py`, `06a_k3_final.py`, `06a_search18.py`, `06a_finalize.py`, this folder.

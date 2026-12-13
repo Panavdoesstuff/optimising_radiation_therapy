@@ -3,9 +3,9 @@
 Everything here is a feasible point (upper bound) except the floor, which is a proof.
 All plans: `plan_<tag>_a<alpha*1000>.npz` (x). Re-verified on the full grid (coverage, all caps incl. the
 675,120-voxel body cap, recomputed objective, V50 recomputed from d = D x on all 1,643 rectal voxels) by
-`scripts/06b_verify_table.py` -> `verified_table.json`: all rows below PASS.
+`scripts/early_rounds/06b_verify_table.py` -> `verified_table.json`: all rows below PASS.
 
-## Methods (src/dvc_improve.py, scripts/06b_dvc_sweep.py, scripts/06b_floor.py)
+## Methods (src/dvc_improve.py, scripts/early_rounds/06b_dvc_sweep.py, scripts/early_rounds/06b_floor.py)
 - One persistent highspy LP (warm start) with an excess variable e_i per rectal voxel (D_i x - e_i <= 50);
   each voxel is "hard" (e_i = 0), "hinge" (cost lam*w_i) or "free". Body cap by row generation.
 - (a) Plain hinge sum (convex surrogate): min plan cost + lam*sum e. Result: the hinge sum cannot drop below
@@ -45,7 +45,7 @@ The search did not reach 15%, 12%, 10%.
   in `sweep_stC` produced no kept plans. The bug is fixed in the script (later runs stD/stE are clean).
 - Goal 3 (best-5 beams sweep) was not run (time).
 
-## Proven lower bound (scripts/06b_floor.py, floor_new.json)
+## Proven lower bound (scripts/early_rounds/06b_floor.py, floor_new.json)
 Single-voxel dose minimisation over the relaxation (same method as `dvc_floor.json`) on the 208 voxels that were
 "not attempted": 6 solves (+1 voxel ruled out by a witness) in the budget (7-20 min each) -> **6 more voxels forced above 50 Gy**
 (1 ruled out). Total forced: 14 + 6 = **20 voxels, V50 >= 20/1643 = 1.22%** (was 0.85%). 201 voxels

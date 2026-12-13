@@ -1,7 +1,7 @@
 # Fine-angle search, round 2 (2-degree angles). Heuristic, NOT certified.
 
 Same exact-LP evaluator as round 1 (`src/fine_search.py`); old cache `../fine/evals.jsonl` reused (nothing re-solved),
-new LPs appended to `evals.jsonl` here (678 new LPs: K6 399, K5 160, K4 37, K3 82). Code: `scripts/07b_search.py`, `scripts/07b_finalize.py`.
+new LPs appended to `evals.jsonl` here (678 new LPs: K6 399, K5 160, K4 37, K3 82). Code: `scripts/early_rounds/07b_search.py`, `scripts/early_rounds/07b_finalize.py`.
 Neighbourhood: every single beam shifted by -14,-10,-8,-6,-4,-2,+2,4,6,8,10,14 deg, best improvement per sweep.
 "Converged" = a full sweep of all neighbours found no improvement (local optimum for single-beam shifts up to +-14 deg only).
 

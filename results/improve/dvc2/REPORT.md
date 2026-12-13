@@ -1,9 +1,9 @@
 # Rectal V50 price-of-realism on the good beam sets (heuristic upper bounds)
 
 Limit: at most alpha of the 1,643 rectal voxels above 50 Gy, body cap 74.8 Gy active. Method: the previous agent's
-elastic-swap + polish fix-and-resolve (`src/dvc_improve.py`), driven by `scripts/07c_dvc_good_beams.py`
+elastic-swap + polish fix-and-resolve (`src/dvc_improve.py`), driven by `scripts/early_rounds/07c_dvc_good_beams.py`
 (adaptive step: start 0.5 point, halve on failure; each alpha warm-started from the previous plan;
-lam = 1 for the main runs, 0.3 for the retries B2/B3/A2). Table/figure: `scripts/07c_report.py`.
+lam = 1 for the main runs, 0.3 for the retries B2/B3/A2). Table/figure: `scripts/early_rounds/07c_report.py`.
 Every plan below was re-verified on the full grid with `src/verify.py` (coverage, all caps incl. the full body cap,
 recomputed objective, V50 recomputed from d = D x on all rectal voxels) -> `verified_table.json`; plans saved as
 `plan_<A|B>_a<alpha*1000>.npz` (12.75% is `a128`). A failed run saves no plan (the save is gated on verification and V50 <= allowed).
@@ -44,5 +44,5 @@ are far below the equispaced curve (52.7 at 17%).
   probably the limit, not geometry.
 - Objectives at 14.0% (A) and 13.5% (B) are within 0.03% of unconstrained: the unconstrained optimum is only slightly
   above those alphas. The saved unconstrained plan and a fresh LP re-solve agreed (41.6322, 226 voxels).
-- Retry runs B2/B3/A2 (lam 0.3, finer steps) are separate logs/jsons (`sweep_B2/B3/A2.*`) and only produced failures;
+- Retry runs B2/B3/A2 (lam 0.3, finer steps) are in separate files (`sweep_B2/B3/A2.json`) and only produced failures;
   the 12.5% failure appears twice (different step/start). No mislabeled copies: plan files exist only for verified successes.

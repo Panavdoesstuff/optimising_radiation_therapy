@@ -1,7 +1,30 @@
 # IMRT plan optimisation on the CORT prostate case
 
-Course project (Optimisation). Choose beamlet intensities `x` so the tumour gets its prescribed dose
+Choose beamlet intensities `x` so the tumour gets its prescribed dose
 (`d = D x`) while the rectum, bladder and the rest of the body get as little as possible.
+
+Course project by Panav R G and Karthik Annadurai, Optimisation (AIT 203).
+
+## Start here
+
+| File | What it is |
+|---|---|
+| [`report/IMRT_Final_Report.pdf`](report/IMRT_Final_Report.pdf) | The report: problem, formulation, solutions, analysis |
+| [`results/SUMMARY.md`](results/SUMMARY.md) | All findings and numbers on one page, with their source files |
+| [`src/easy_lp.py`](src/easy_lp.py) | Easy problem: the LP and its row generation |
+| [`src/hard_bao.py`](src/hard_bao.py) | Hard problem: beam selection (MILP and exact LP per beam set) |
+| [`scripts/09b_certify18.py`](scripts/09b_certify18.py) | Proof that the best 5 beams on the 18° grid are optimal |
+| [`scripts/10_independent_check.py`](scripts/10_independent_check.py) | Checks saved plans without using any project code |
+
+| Result (lower is better) | Objective | vs easy | Status |
+|---|---|---|---|
+| Easy: 5 equispaced beams | 52.534 | | proven optimal (LP) |
+| Hard: best 5 beams on the 18° grid | 44.203 | −15.9% | proven optimal |
+| Hard: best 5 beams, any of 180 angles | 41.632 | −20.8% | best found |
+| Hard: best 6 beams, any of 180 angles | 37.285 | −29.0% | best found |
+| Any plan on these angles | ≥ 29.548 | | proven lower bound |
+
+## The two problems
 
 - **Easy problem (LP):** 5 fixed, equispaced beams. Minimise weighted mean dose to the rectum,
   bladder and body, subject to target coverage (68 / 56 Gy) and a 74.8 Gy cap on the targets, the
@@ -17,8 +40,7 @@ Course project (Optimisation). Choose beamlet intensities `x` so the tumour gets
 - **Realism on fixed beams:** a rectal dose-volume limit (≤17% of the rectum above 50 Gy) by
   fix-and-resolve, bracketed by the LP, plus a provable floor on how far that limit can go.
 
-Report: `report/IMRT_Final_Report.pdf` (rebuild with `sh report/build.sh`; needs `tectonic`).
-Findings and numbers: `results/SUMMARY.md` (first-round version: `results/SUMMARY_v1.md`).
+Rebuild the report with `sh report/build.sh` (needs `tectonic`).
 
 ## Install
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -31,7 +53,7 @@ CORT dataset (GigaDB 100110, Craft et al. 2014); read-only, never committed (~2 
 Default location `~/Downloads/{PROSTATE,TG119}`; override with `CORT_DATA_ROOT=/path`.
 Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 
-## Run order (from the repo root, no arguments)
+## Run order (from the repo root)
 
 | Script | What it does | Time |
 |---|---|---|
@@ -42,10 +64,10 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 | `scripts/03b_enumerate.py` | Exact beam selection: all 792 subsets for K=3..6 on the 36° grid, 4 workers, resumable | ~1.5 h |
 | `scripts/03c_dvc_floor.py` | Provable floor on the rectal V50 + limit sweep | ~2 h (budgeted) |
 | `scripts/03d_swap_final.py` | Swap search on the 18° grid (uncertified) + final plan (best 5 + cap + rectum limit) | ~30 min |
-| `scripts/06a_*.py`, `06b_*.py`, `06c_*.py` | Second round: 18° grid certification and swap search (06a), rectal-limit search and voxel floor (06b), fine-angle search (06c) | hours each |
-| `scripts/07a_enumerate18.py`, `07b_*.py`, `07c_*.py` | K=4 certificate on the 18° grid (07a), fine-angle round 2 (07b), rectal limit on the good beams (07c) | hours each |
+| `scripts/early_rounds/06*.py` | Second round: 18° grid certification and swap search (06a), rectal-limit search and voxel floor (06b), fine-angle search (06c) | hours each |
+| `scripts/early_rounds/07*.py` | K=4 certificate on the 18° grid (07a), fine-angle round 2 (07b), rectal limit on the good beams (07c) | hours each |
 | `scripts/09a_global_search.py` | Free-angle search, round 3: stages such as `full:5:60` (try every angle for each beam) and `pair:5:60` (two-beam moves), minutes last; `final` re-verifies the best plans | hours |
-| `scripts/09b_*.py` | K=5 certificate on the 18° grid by superset pruning, its audit and cross-checks | ~25 CPU h |
+| `scripts/09b_*.py` | K=5 certificate on the 18° grid by superset pruning, and its audit | ~25 CPU h |
 | `scripts/09c_*.py` | Rectal limit on the best 5 beams; lower bound over all 180 beams | ~1–3 h each |
 | `scripts/08_final_figures.py` | Re-verifies the headline plans, makes Fig 7–11 and `final_comparison.csv` | ~3 min |
 | `scripts/10_independent_check.py` … `13_check_certificate.py` | Independent checks that import nothing from `src/`: plans and LP optimality (10), the all-angle bound (11), the rectal V50 floor (12), the K=5 certificate (13) | minutes to ~30 min |
@@ -69,8 +91,8 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 | `fig7_beam_budget_final.png` … `fig11_dose_maps_final.png`, `final_comparison.csv` | Final round: proven vs best-found beam budget, DVHs by structure, rectal-limit trade-off, organ mean doses, dose maps, metrics table |
 | `improve/` | Second- and third-round runs, one folder per search (index: `improve/README.md`) |
 | `model_summary.csv`, `dose_table.csv`, `before_after_body_cap.csv`, `verification_summary.csv` | Tables |
-| `no_body_cap/` | The earlier run without the normal-tissue cap (superseded; kept for the comparison) |
-| `logs/` | Raw logs, including the failed exact MILP attempts |
+| `no_body_cap/` | The earlier run without the normal-tissue cap (only what the before/after comparison needs) |
+| `logs/` | Logs of the MILP attempts (beam selection and rectal limit), kept as evidence |
 
 ## Layout
     src/config.py      paths, beam sets, prescriptions, weights, candidate grids

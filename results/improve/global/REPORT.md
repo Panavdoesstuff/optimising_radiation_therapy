@@ -1,6 +1,6 @@
 # Global fine-angle search (2-degree angles), round 3. Best-found plans, NOT certified optimal.
 
-> **Update after the later runs (run2–run7.log); these supersede the tables and the "not converged" notes below.**
+> **Update after the later runs (`search_log.txt`); these supersede the tables and the "not converged" notes below.**
 > Final plans (`final.json`, `best_K*.npz`, checked by `independent_check.csv` and `optimality_check.csv`):
 > K=3 60.181 (86,186,272), K=4 47.716 (62,118,178,268), K=5 41.632 (90,126,172,190,240),
 > K=6 37.285 (84,112,130,172,190,238), K=7 35.028 (74,112,130,172,190,236,270).

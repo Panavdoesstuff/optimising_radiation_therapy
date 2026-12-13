@@ -22,11 +22,9 @@
 \newcommand{\bs}{\ensuremath{\mathbf{x}}}
 
 \title{\Large\textbf{Optimising Radiation Therapy for a Prostate Cancer Case}\\[4pt]
-\large Final project report}
-% LEAD: course name and code are not known to the writer; add them here (e.g. a \\ line under the title) or delete this comment.
-% LEAD: Karthik Annadurai's roll number is missing; add it after his name below.
-% LEAD: optional generative-AI statement for the authors to decide (not shown), e.g. "Generative AI was used for parts of the code and text; the authors checked the results."
-\author{Panav R G (BC2025069) \and Karthik Annadurai}
+\large Final project report\\[2pt]
+\normalsize Optimisation (AIT 203)}
+\author{Panav R G (BC2025069) \and Karthik Annadurai (IC2025016)}
 \date{}
 
 \begin{document}
@@ -52,7 +50,7 @@ No plan with any number of these beams can score below \GlobalLB, which we also 
 \section{Proposal and motivation}
 %==========================================================================================
 \subsection{Group and problem}
-The group is Panav R G and Karthik Annadurai.
+The group is Panav R G (BC2025069) and Karthik Annadurai (IC2025016).
 The problem is to plan intensity-modulated radiation therapy (IMRT) for a prostate patient.
 Several beams aim at the tumour from different angles, and each beam is split into small beamlets whose intensities can be set independently.
 The planner must deliver the prescribed dose to the tumour while sparing the organs next to it, here the rectum and the bladder.
@@ -464,8 +462,8 @@ Next steps: a tighter bound that respects the beam budget, the bladder limit ins
 \section*{Code and reproducibility}
 \begingroup\raggedright
 All code is at \url{https://github.com/Panavdoesstuff/optimising_radiation_therapy}. The CORT data (about 2~GB) is not committed; set \texttt{CORT\_DATA\_ROOT} and install with \texttt{pip install -r requirements.txt}. Tests: \texttt{python -m pytest tests}.
-This report's numbers are generated. Run \texttt{python3 report/make\_numbers.py} and \texttt{python3 report/make\_figures.py}, then \texttt{tectonic main.tex} in \texttt{report/}.
-Main modules are in \texttt{src/} (data loading, model, verifier, easy LP, beam search, rectal-limit heuristics), scripts \texttt{00}--\texttt{14} in \texttt{scripts/}, outputs in \texttt{results/} (see \texttt{results/improve/README.md}).
+Most numbers in this report are generated from the result files; \texttt{sh report/build.sh} rebuilds the PDF.
+The model and solvers are in \texttt{src/}, the runs in \texttt{scripts/} (numbered in order), and the saved plans and evaluation records in \texttt{results/}. The README lists the main files.
 \endgroup
 
 \begin{thebibliography}{9}

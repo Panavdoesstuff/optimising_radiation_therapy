@@ -10,3 +10,5 @@ TG119/
 Prostate_Dicom/
 codeSnippetsCortDataset/
 *.mat
+.DS_Store
+report/main.pdf

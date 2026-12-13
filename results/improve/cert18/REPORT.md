@@ -1,6 +1,6 @@
 # Certification on the 18-degree grid (20 candidates), K=4 and K=5
 
-Script: `scripts/07a_enumerate18.py` (pruned enumeration, same row-generation LP as `src/bao_search.py`; every reduced LP is a
+Script: `scripts/early_rounds/07a_enumerate18.py` (pruned enumeration, same row-generation LP as `src/bao_search.py`; every reduced LP is a
 relaxation, so a reduced-LP optimum above the cutoff is a valid lower bound and prunes the subset). Logs/records in this folder.
 
 ## K=4: CERTIFIED
