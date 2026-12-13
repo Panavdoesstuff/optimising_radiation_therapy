@@ -1,0 +1,18 @@
+{
+ "bound_independent": 29.548019493224416,
+ "best_inprocess": {
+  "lb": 29.54801949322442,
+  "obj": 29.5480194932834,
+  "rows": 17987,
+  "cols": 5219,
+  "outer": 4,
+  "inner": 2
+ },
+ "converged_exact": true,
+ "minutes": 56.67035185098648,
+ "rows": 17987,
+ "cols": 5219,
+ "n_columns_total": 25404,
+ "stride": 3,
+ "note": "valid lower bound on the objective of every plan, with any number of beams from the 180 angles, satisfying coverage, 74.8 Gy caps and x<=x_max; computed on a row subset (a relaxation)"
+}

@@ -1,0 +1,6 @@
+round 1: LP 1123.723496, certified total excess >= 1123.723496, hot voxels >= 46 of 1643 (V50 >= 2.80%), new violated rows 868 + 2081, 14s
+round 2: LP 1902.173468, certified total excess >= 1902.173468, hot voxels >= 77 of 1643 (V50 >= 4.69%), new violated rows 430 + 727, 23s
+round 3: LP 1968.055742, certified total excess >= 1968.055742, hot voxels >= 80 of 1643 (V50 >= 4.87%), new violated rows 161 + 124, 29s
+round 4: LP 1969.639443, certified total excess >= 1969.639443, hot voxels >= 80 of 1643 (V50 >= 4.87%), new violated rows 23 + 23, 32s
+round 5: LP 1969.649129, certified total excess >= 1969.649129, hot voxels >= 80 of 1643 (V50 >= 4.87%), new violated rows 4 + 7, 33s
+round 6: LP 1969.649347, certified total excess >= 1969.649347, hot voxels >= 80 of 1643 (V50 >= 4.87%), new violated rows 0 + 0, 35s

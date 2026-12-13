@@ -1,0 +1,2 @@
+plan,angles,primal,dual_bound,gap,rel_gap,rounds,lp_rows,lp_obj
+results/improve/cert18b/best_K5.npz,90 126 180 198 234,44.20323777,44.20323777,1.114e-11,2.520e-13,1,9018,44.20323777

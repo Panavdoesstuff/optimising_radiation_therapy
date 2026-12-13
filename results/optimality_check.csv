@@ -1,0 +1,3 @@
+plan,angles,primal,dual_bound,gap,rel_gap,rounds,lp_rows,lp_obj
+results/enum/best_K5.npz,108 144 180 216 252,47.20499428,47.20499428,9.130e-12,1.934e-13,1,9103,47.20499428
+results/improve/fine2/best_K6.npz,84 130 172 192 238 288,37.73592845,37.73592845,5.055e-11,1.340e-12,1,8989,37.73592845

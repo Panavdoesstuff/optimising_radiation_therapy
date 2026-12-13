@@ -1,0 +1,34 @@
+{
+ "K": 5,
+ "n_records": 3010,
+ "total_subsets": 15504,
+ "covered": 15504,
+ "uncovered": 0,
+ "covered_by_solved": 1,
+ "covered_by_pruned": 15503,
+ "covered_by_infeasible": 0,
+ "pruned_records": 2740,
+ "pruned_records_by_size": {
+  "8": 452,
+  "7": 7,
+  "6": 192,
+  "5": 2089
+ },
+ "infeasible_records": 0,
+ "optimum": 44.203237769876786,
+ "optimum_angles": [
+  90,
+  126,
+  180,
+  198,
+  234
+ ],
+ "smallest_pruning_bound": 44.203968405367135,
+ "margin_over_optimum": 0.0007306354903491297,
+ "solved_subsets": 1,
+ "unresolved_Ksubset_records": 0,
+ "problems": [],
+ "n_problems": 0,
+ "certified": true,
+ "uncovered_examples": []
+}

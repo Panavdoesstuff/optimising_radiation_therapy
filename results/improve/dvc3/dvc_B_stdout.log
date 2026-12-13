@@ -1,0 +1,46 @@
+[    89s] unconstrained cost 41.6322 V50 226 (13.7553%) bladder V30 0.320
+[   104s] phaseA delta 8.0 rep 0: hot 226 (13.7553%) |F| 226->140 sum e 2448.4 plan cost 41.632
+[   708s] phaseA delta 8.0 rep 1: hot 203 (12.3554%) |F| 140->137 sum e 2198.5 plan cost 62.106
+[   868s] phaseA delta 4.0 rep 0: hot 205 (12.4772%) |F| 137->170 sum e 2201.4 plan cost 65.133
+[  1133s] phaseA delta 4.0 rep 1: hot 203 (12.3554%) |F| 170->170 sum e 2228.2 plan cost 63.734
+[  1194s] phaseA delta 2.0 rep 0: hot 203 (12.3554%) |F| 170->183 sum e 2227.9 plan cost 65.606
+[  1491s] phaseA delta 2.0 rep 1: hot 204 (12.4163%) |F| 183->183 sum e 2232.9 plan cost 65.477
+[  1507s] phaseA delta 1.0 rep 0: hot 204 (12.4163%) |F| 183->191 sum e 2232.9 plan cost 66.160
+[  1815s] phaseA delta 1.0 rep 1: hot 200 (12.1729%) |F| 191->192 sum e 2255.1 plan cost 64.206
+[  2217s] phaseA delta 0.5 rep 0: hot 200 (12.1729%) |F| 192->195 sum e 2252.1 plan cost 66.085
+[  2494s] phaseA delta 0.5 rep 1: hot 199 (12.1120%) |F| 195->195 sum e 2262.0 plan cost 67.352
+[  2523s] phaseA delta 0.25 rep 0: hot 199 (12.1120%) |F| 195->196 sum e 2261.8 plan cost 68.038
+[  2893s] phase A: smallest V50 199 voxels (12.1120%); plan objective 47.0854 verified True
+[  3008s]  a=0.1350 K=221 it0: cost 41.6438 viol 0 hot 221
+[  3009s]    polish 0: cost 41.6438 hot 221 |F| 221
+[  3061s] alpha 0.1350 start 'hottest-K of previous plan': obj 41.6438 price +0.03% V50 221 verified True
+[  3528s]  a=0.1300 K=213 it0: cost 42.0495 viol 0 hot 213
+[  3529s]    polish 0: cost 42.0495 hot 213 |F| 213
+[  3820s] alpha 0.1300 start 'hottest-K of previous plan': obj 42.0495 price +1.00% V50 213 verified True
+[  6245s]  a=0.1300 K=213 it0: cost 42.2877 viol 1 hot 214
+[  6281s]  a=0.1300 K=213 it1: cost 42.3291 viol 1 hot 214
+[  6300s]  a=0.1300 K=213 it2: cost 42.2877 viol 1 hot 214
+[  6323s]  a=0.1300 K=213 it3: cost 42.3291 viol 1 hot 214
+[  6343s]  a=0.1300 K=213 it4: cost 42.2877 viol 1 hot 214
+[  6376s]  a=0.1300 K=213 it5: cost 42.3291 viol 1 hot 214
+[  6394s]  a=0.1300 K=213 it6: cost 42.2877 viol 1 hot 214
+[  6418s]  a=0.1300 K=213 it7: cost 42.3291 viol 1 hot 214
+[  6418s] alpha 0.1300 start 'min-V50 set U + hottest of unconstrained': no plan
+[  6658s]  a=0.1275 K=209 it0: cost 43.0079 viol 2 hot 211
+[  6834s] elastic failed rowgen not converged
+[  6834s] alpha 0.1275 start 'hottest-K of previous plan': no plan
+[  6984s]  a=0.1275 K=209 it0: cost 42.9937 viol 2 hot 210
+[  7080s]  a=0.1275 K=209 it1: cost 42.5143 viol 0 hot 209
+[  7081s]    polish 0: cost 42.5143 hot 209 |F| 209
+[  7146s] alpha 0.1275 start 'min-V50 set U + hottest of unconstrained': obj 42.5143 price +2.12% V50 209 verified True
+[  7575s]  a=0.1250 K=205 it0: cost 43.3737 viol 2 hot 207
+[  7743s]  a=0.1250 K=205 it1: cost 43.1723 viol 1 hot 205
+[  7857s]  a=0.1250 K=205 it2: cost 43.1324 viol 0 hot 205
+[  7858s]    polish 0: cost 43.1324 hot 205 |F| 205
+[  7923s] alpha 0.1250 start 'hottest-K of previous plan': obj 43.1324 price +3.60% V50 205 verified True
+[  8313s]  a=0.1250 K=205 it0: cost 43.5010 viol 2 hot 204
+[  8574s]  a=0.1250 K=205 it1: cost 42.8773 viol 0 hot 205
+[  8575s]    polish 0: cost 42.8773 hot 205 |F| 205
+[  8575s] alpha 0.1250 start 'min-V50 set U + hottest of unconstrained': obj 42.8773 price +2.99% V50 205 verified True
+[  8575s] time budget reached
+[  8575s] finished

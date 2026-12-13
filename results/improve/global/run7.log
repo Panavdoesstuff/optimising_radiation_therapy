@@ -1,0 +1,9 @@
+=== pair moves K=4 60.0 min; incumbent 47.715832414793894 [62, 118, 178, 268]
+=== pair K=4 [62, 118, 178, 268] 47.715832415: CONVERGED, no single or two-beam move improves
+=== full single-replacement K=4 60.0 min; incumbent 47.715832414793894 [62, 118, 178, 268]
+  [62, 118, 178, 268] 47.715832: 516 of 704 replacements open
+=== full K=4 [62, 118, 178, 268] 47.715832415: CONVERGED, no single replacement improves
+=== full single-replacement K=3 30.0 min; incumbent 60.180608515686906 [86, 186, 272]
+  [86, 186, 272] 60.180609: 73 of 531 replacements open
+=== full K=3 [86, 186, 272] 60.180608516: 70 unresolved: [[182, 186, 272], [184, 186, 272], [186, 188, 272], [186, 190, 272], [186, 268, 272]]
+DONE

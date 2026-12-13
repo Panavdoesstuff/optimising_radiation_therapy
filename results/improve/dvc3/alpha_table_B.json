@@ -1,0 +1,88 @@
+{
+ "unconstrained": 41.63216786035062,
+ "floor": {
+  "angles": [
+   90,
+   126,
+   172,
+   190,
+   240
+  ],
+  "min_sum_excess_lp": 1969.649347372766,
+  "min_sum_excess_certified": 1969.649213666066,
+  "e_max": 24.80000000000001,
+  "count_floor_real": 79.42133926072843,
+  "count_floor": 80,
+  "V50_floor": 0.048691418137553254,
+  "n_rectum": 1643,
+  "valid_for": "every plan on exactly this beam set (coverage, caps on targets/rectum/bladder; body cap omitted = relaxation)",
+  "argument": "each voxel above 50 Gy has e_i = d_i-50 <= 74.8-50, so #hot >= sum_i e_i / 24.8 >= LP minimum / 24.8"
+ },
+ "rows": [
+  {
+   "file": "plan_B_a1350.npz",
+   "alpha": 0.135,
+   "objective": 41.643751745202565,
+   "n_over": 221,
+   "V50": 0.13451004260499086,
+   "bladder_V30": 0.3218994643592913,
+   "verified_ok": true,
+   "price_pct": 0.02782436141879341,
+   "lower_bound": 41.63216786035062,
+   "gap_abs": 0.011583884851944504,
+   "gap_pct_of_lb": 0.027824361418797725
+  },
+  {
+   "file": "plan_B2_a1300.npz",
+   "alpha": 0.13,
+   "objective": 42.04951422125545,
+   "n_over": 213,
+   "V50": 0.12964090079123555,
+   "bladder_V30": 0.32797692624639474,
+   "verified_ok": true,
+   "price_pct": 1.0024612753886775,
+   "lower_bound": 41.63216786035062,
+   "gap_abs": 0.4173463609048298,
+   "gap_pct_of_lb": 1.0024612753886868
+  },
+  {
+   "file": "plan_B_a1275.npz",
+   "alpha": 0.1275,
+   "objective": 42.514335219123055,
+   "n_over": 209,
+   "V50": 0.12720632988435787,
+   "bladder_V30": 0.33693860733415737,
+   "verified_ok": true,
+   "price_pct": 2.1189560959965936,
+   "lower_bound": 41.63216786035062,
+   "gap_abs": 0.8821673587724348,
+   "gap_pct_of_lb": 2.1189560959965954
+  },
+  {
+   "file": "plan_B_a1250.npz",
+   "alpha": 0.125,
+   "objective": 42.87727160827079,
+   "n_over": 205,
+   "V50": 0.12477175897748022,
+   "bladder_V30": 0.34064688916357644,
+   "verified_ok": true,
+   "price_pct": 2.990725229819158,
+   "lower_bound": 41.63216786035062,
+   "gap_abs": 1.2451037479201688,
+   "gap_pct_of_lb": 2.9907252298191582
+  },
+  {
+   "file": "plan_B_a1211.npz",
+   "alpha": 0.12111990361716372,
+   "objective": 47.085432094438154,
+   "n_over": 199,
+   "V50": 0.12111990261716372,
+   "bladder_V30": 0.388442521631644,
+   "verified_ok": true,
+   "price_pct": 13.098679493174025,
+   "lower_bound": 41.63216786035062,
+   "gap_abs": 5.453264234087534,
+   "gap_pct_of_lb": 13.098679493174025
+  }
+ ]
+}

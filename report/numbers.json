@@ -1,0 +1,174 @@
+{
+ "Easy": {
+  "label": "Easy LP, 5 equispaced beams",
+  "angles": [
+   0,
+   72,
+   144,
+   216,
+   288
+  ],
+  "objective": 52.5344,
+  "path": "results/easy_solution.npz",
+  "rect_mean": "28.2",
+  "bladder_V30": "52.0",
+  "rect_V50": "18.7",
+  "bladder_mean": "31.3"
+ },
+ "CertFive": {
+  "label": "Proven best 5 (36$^\\circ$ grid)",
+  "angles": [
+   108,
+   144,
+   180,
+   216,
+   252
+  ],
+  "objective": 47.204994281267524,
+  "path": "results/enum/best_K5.npz",
+  "rect_mean": "22.9",
+  "bladder_V30": "50.2",
+  "rect_V50": "14.2",
+  "bladder_mean": "31.3"
+ },
+ "CertFiveB": {
+  "label": "Proven best 5 (18$^\\circ$ grid)",
+  "angles": [
+   90,
+   126,
+   180,
+   198,
+   234
+  ],
+  "objective": 44.203237769876786,
+  "path": "results/improve/cert18b/best_K5.npz",
+  "rect_mean": "24.3",
+  "bladder_V30": "33.9",
+  "rect_V50": "14.2",
+  "bladder_mean": "24.4"
+ },
+ "BestFive": {
+  "label": "Best found 5 (2$^\\circ$ angles)",
+  "angles": [
+   90,
+   126,
+   172,
+   190,
+   240
+  ],
+  "objective": 41.63216786042634,
+  "path": "results/improve/fine2/best_K5.npz",
+  "rect_mean": "22.1",
+  "bladder_V30": "32.0",
+  "rect_V50": "13.8",
+  "bladder_mean": "23.6"
+ },
+ "BestSix": {
+  "label": "Best found 6 (2$^\\circ$ angles)",
+  "angles": [
+   84,
+   112,
+   130,
+   172,
+   190,
+   238
+  ],
+  "objective": 37.28489019068158,
+  "path": "results/improve/global/best_K6.npz",
+  "rect_mean": "19.6",
+  "bladder_V30": "27.9",
+  "rect_V50": "12.6",
+  "bladder_mean": "20.7"
+ },
+ "K": {
+  "3": {
+   "cert36": 63.16423646703944,
+   "best": 60.18060851581272,
+   "best_angles": [
+    86,
+    186,
+    272
+   ],
+   "cert18": 60.78907,
+   "grid18_best": null
+  },
+  "4": {
+   "cert36": 55.2976092387842,
+   "best": 47.71583241478325,
+   "best_angles": [
+    62,
+    118,
+    178,
+    268
+   ],
+   "cert18": 49.262593099161236,
+   "grid18_best": null
+  },
+  "5": {
+   "cert36": 47.204994281267524,
+   "best": 41.63216786042634,
+   "best_angles": [
+    90,
+    126,
+    172,
+    190,
+    240
+   ],
+   "cert18": 44.203237769876786,
+   "grid18_best": null
+  },
+  "6": {
+   "cert36": 44.065704366010834,
+   "best": 37.28489019068158,
+   "best_angles": [
+    84,
+    112,
+    130,
+    172,
+    190,
+    238
+   ],
+   "cert18": null,
+   "grid18_best": 42.027388252070615
+  },
+  "7": {
+   "cert36": null,
+   "best": 35.027896786472,
+   "best_angles": [
+    74,
+    112,
+    130,
+    172,
+    190,
+    236,
+    270
+   ],
+   "cert18": null,
+   "grid18_best": null
+  }
+ },
+ "equi": {
+  "5": {
+   "offset0": 52.534416338693234,
+   "best": 45.78152119315127
+  },
+  "6": {
+   "offset0": 49.81384987191546,
+   "best": 49.7882557395705
+  },
+  "7": {
+   "offset0": 42.71594677546881,
+   "best": 38.68163337007637
+  }
+ },
+ "easy": 52.5344,
+ "rot_best": 45.78152119315127,
+ "global_lb": 29.548019493224416,
+ "cert18b_used": [
+  5
+ ],
+ "changed": {
+  "4": true,
+  "6": true
+ }
+}

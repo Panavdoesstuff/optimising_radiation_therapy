@@ -1,0 +1,21 @@
+=== pair moves K=5 60.0 min; incumbent 41.632167860358685 [90, 126, 172, 190, 240]
+=== pair K=5 [90, 126, 172, 190, 240] 41.632167860: CONVERGED, no single or two-beam move improves
+=== pair moves K=6 60.0 min; incumbent 37.28489019067168 [84, 112, 130, 172, 190, 238]
+=== pair K=6 [84, 112, 130, 172, 190, 238] 37.284890191: CONVERGED, no single or two-beam move improves
+=== full single-replacement K=7 90.0 min; incumbent 35.02789678646979 [74, 112, 130, 172, 190, 236, 270]
+  [74, 112, 130, 172, 190, 236, 270] 35.027897: 542 of 1211 replacements open
+=== full K=7 [74, 112, 130, 172, 190, 236, 270] 35.027896786: CONVERGED, no single replacement improves
+=== pair moves K=7 60.0 min; incumbent 35.02789678646979 [74, 112, 130, 172, 190, 236, 270]
+=== pair K=7 [74, 112, 130, 172, 190, 236, 270] 35.027896786: CONVERGED, no single or two-beam move improves
+=== pair moves K=4 20.0 min; incumbent 47.716780044686885 [62, 122, 174, 270]
+   [62, 120, 174, 268] 47.7166 (35s)
+  IMPROVED [62, 120, 174, 268] 47.7166
+   [62, 120, 176, 268] 47.7164 (31s)
+  IMPROVED [62, 120, 176, 268] 47.7164
+   [62, 118, 178, 268] 47.7158 (27s)
+  IMPROVED [62, 118, 178, 268] 47.7158
+=== pair K=4 [62, 118, 178, 268] 47.715832415: TIME OUT
+=== full single-replacement K=6 60.0 min; incumbent 37.28489019067168 [84, 112, 130, 172, 190, 238]
+  [84, 112, 130, 172, 190, 238] 37.284890: 0 of 1044 replacements open
+=== full K=6 [84, 112, 130, 172, 190, 238] 37.284890191: CONVERGED, no single replacement improves
+DONE

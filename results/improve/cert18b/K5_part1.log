@@ -1,0 +1,44 @@
+K=5 total=15504 incumbent=44.203237769873695 cutoff=44.20323876987369
+[1.1 min] sets done 3 open 15336/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:35s m8:49s
+[2.2 min] sets done 6 open 15280/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:35s m8:66s
+[3.6 min] sets done 9 open 15168/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:35s m8:67s
+[4.7 min] sets done 16 open 14900/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:35s m8:66s
+[6.2 min] sets done 19 open 14751/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:35s m8:65s
+[7.3 min] sets done 24 open 14611/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:35s m8:67s
+[7.3 min] sets done 25 open 14565/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:35s m8:67s
+[8.3 min] sets done 28 open 14523/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:39s m8:68s
+[10.0 min] sets done 32 open 14455/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:50s m8:69s
+[11.6 min] sets done 38 open 14323/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:55s m8:70s
+[12.6 min] sets done 40 open 14323/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:55s m8:72s
+[14.2 min] sets done 43 open 14323/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:55s m8:75s
+[15.6 min] sets done 47 open 14286/15504 lv=0 inc=44.203238 m5:9s m6:16s m7:55s m8:78s
+[16.3 min] sets done 50 open 14231/15504 lv=0 inc=44.203238 m5:9s m6:14s m7:55s m8:78s
+[17.5 min] sets done 54 open 14164/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:55s m8:78s
+[19.4 min] sets done 57 open 14164/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:55s m8:82s
+[20.5 min] sets done 61 open 14129/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:55s m8:83s
+[21.7 min] sets done 64 open 14129/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:58s m8:84s
+[23.0 min] sets done 69 open 14094/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:85s
+/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:475: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-32375mcm', '/mp-e_2b87xu', '/mp-0al5talh', '/mp-vggpv_p8', '/mp-etfbx7iu', '/mp-9z05101p'}
+  warnings.warn(
+resumed 69 records; open K-subsets 14094
+K=5 total=15504 incumbent=44.203237769873695 cutoff=44.20323876987369
+[1.3 min] sets done 3 open 13932/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:83s
+[2.4 min] sets done 7 open 13784/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:82s
+[3.5 min] sets done 12 open 13541/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:79s
+[4.9 min] sets done 19 open 13308/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:77s
+[5.8 min] sets done 25 open 13030/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:74s
+[7.1 min] sets done 28 open 12940/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[8.8 min] sets done 34 open 12761/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[10.0 min] sets done 40 open 12579/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[11.2 min] sets done 44 open 12442/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:72s
+[12.7 min] sets done 49 open 12269/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:72s
+[13.5 min] sets done 50 open 12269/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[14.5 min] sets done 54 open 12183/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[16.2 min] sets done 59 open 12016/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[17.4 min] sets done 64 open 11891/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[19.0 min] sets done 69 open 11730/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[20.2 min] sets done 73 open 11611/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[20.4 min] sets done 75 open 11529/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:72s
+[21.7 min] sets done 78 open 11489/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[23.1 min] sets done 83 open 11338/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s
+[24.2 min] sets done 86 open 11300/15504 lv=0 inc=44.203238 m5:9s m6:26s m7:59s m8:73s

@@ -1,0 +1,22 @@
+{
+ "K": 5,
+ "best": 44.203237769876786,
+ "angles": [
+  90,
+  126,
+  180,
+  198,
+  234
+ ],
+ "counts": {
+  "solved": 1,
+  "pruned": 15503,
+  "infeasible": 0,
+  "unresolved": 0
+ },
+ "pruned_sets": 2740,
+ "smallest_bound": 44.203968405367135,
+ "rechecked": 16,
+ "recheck_failures": 0,
+ "certified": true
+}

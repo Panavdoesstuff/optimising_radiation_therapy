@@ -11,12 +11,13 @@ Course project (Optimisation). Choose beamlet intensities `x` so the tumour gets
   K-subset is solved as an exact LP and verified, so the optimum is certified with zero gap.
   A big-M MILP was tried first; its relaxation collapses to the all-beam LP, so it never closed the
   gap (kept as evidence: `results/logs/`, `results/bao_sweep.json`).
-- **Second round (`results/improve/`):** pruned enumeration certifies the best 3 and 4 beams on a finer
-  18° grid; a fine-angle (2°) local search finds uncertified plans at **−20.8%** (5 beams) and
-  **−28.2%** (6 beams) against the easy plan; the rectal limit is pushed to 12.75% on the good beams.
+- **Improvement rounds (`results/improve/`):** pruned enumeration proves the best 3, 4 and 5 beams on a finer 18° grid
+  (5 beams: 44.203, **−15.9%** against the easy plan). A search over all 180 angles finds plans at **−20.8%** (5 beams) and
+  **−29.0%** (6 beams); their angles are best found, not proven optimal. No plan on these angles can score below 29.548 (proven).
 - **Realism on fixed beams:** a rectal dose-volume limit (≤17% of the rectum above 50 Gy) by
   fix-and-resolve, bracketed by the LP, plus a provable floor on how far that limit can go.
 
+Report: `report/IMRT_Final_Report.pdf` (rebuild with `sh report/build.sh`; needs `tectonic`).
 Findings and numbers: `results/SUMMARY.md` (first-round version: `results/SUMMARY_v1.md`).
 
 ## Install
@@ -43,7 +44,12 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 | `scripts/03d_swap_final.py` | Swap search on the 18° grid (uncertified) + final plan (best 5 + cap + rectum limit) | ~30 min |
 | `scripts/06a_*.py`, `06b_*.py`, `06c_*.py` | Second round: 18° grid certification and swap search (06a), rectal-limit search and voxel floor (06b), fine-angle search (06c) | hours each |
 | `scripts/07a_enumerate18.py`, `07b_*.py`, `07c_*.py` | K=4 certificate on the 18° grid (07a), fine-angle round 2 (07b), rectal limit on the good beams (07c) | hours each |
-| `scripts/08_final_figures.py` | Re-verifies the headline plans, makes Fig 7–10 and `final_comparison.csv` | ~3 min |
+| `scripts/09a_global_search.py` | Free-angle search, round 3: stages such as `full:5:60` (try every angle for each beam) and `pair:5:60` (two-beam moves), minutes last; `final` re-verifies the best plans | hours |
+| `scripts/09b_*.py` | K=5 certificate on the 18° grid by superset pruning, its audit and cross-checks | ~25 CPU h |
+| `scripts/09c_*.py` | Rectal limit on the best 5 beams; lower bound over all 180 beams | ~1–3 h each |
+| `scripts/08_final_figures.py` | Re-verifies the headline plans, makes Fig 7–11 and `final_comparison.csv` | ~3 min |
+| `scripts/10_independent_check.py` … `13_check_certificate.py` | Independent checks that import nothing from `src/`: plans and LP optimality (10), the all-angle bound (11), the rectal V50 floor (12), the K=5 certificate (13) | minutes to ~30 min |
+| `scripts/14_beam_contributions.py` | Organ and tumour dose per beam of the main plans | ~1 min |
 | `scripts/04_analysis.py` | Figures and tables from saved solutions | ~5 min |
 | `scripts/05_verify_all.py` | Re-verifies every saved plan on the full grid → `verification_summary.csv` | ~5 min |
 | `.venv/bin/python -m pytest tests` | Loader tests (TG119) + synthetic tests (row generation, MILP relaxation, voxel floor) | <10 s |
@@ -60,8 +66,8 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
 | `swap_final.json` | Swap search and final plan |
 | `dvc_floor.json` | Proven-forced rectal voxels and the limit sweep |
 | `fig1_dvh.png` … `fig6_rectum_distance.png` | DVHs, dose maps, fluence, price of realism, price of a beam budget, rectum vs PTV distance |
-| `fig7_beam_budget_final.png` … `fig10_organ_means.png`, `final_comparison.csv` | Final round: certified vs best-found beam budget, DVHs by structure, rectal-limit trade-off, organ mean doses, metrics table |
-| `improve/` | Second-round runs, one folder per search, each with a `REPORT.md` (index: `improve/README.md`) |
+| `fig7_beam_budget_final.png` … `fig11_dose_maps_final.png`, `final_comparison.csv` | Final round: proven vs best-found beam budget, DVHs by structure, rectal-limit trade-off, organ mean doses, dose maps, metrics table |
+| `improve/` | Second- and third-round runs, one folder per search (index: `improve/README.md`) |
 | `model_summary.csv`, `dose_table.csv`, `before_after_body_cap.csv`, `verification_summary.csv` | Tables |
 | `no_body_cap/` | The earlier run without the normal-tissue cap (superseded; kept for the comparison) |
 | `logs/` | Raw logs, including the failed exact MILP attempts |
@@ -76,6 +82,9 @@ Paths, prescriptions, weights and candidate grids are in `src/config.py`.
     src/bao_search.py  pruned enumeration of beam subsets (cutoff on the reduced LP's bound)
     src/fine_search.py fine-angle (2°) coordinate descent
     src/dvc_improve.py rectal-limit search: elastic swap on a persistent LP
+    src/global_search.py  round-3 free-angle search (bounded LP evaluation)
+    src/dvc3.py        round-3 rectal-limit search and valid lower bounds
+    src/globalbound.py all-180-beam LP by row and column generation
     src/solvers.py     MIP backend (scipy.milp or highspy)
     src/verify.py      independent full-grid feasibility / objective checks
     src/plots.py       figures

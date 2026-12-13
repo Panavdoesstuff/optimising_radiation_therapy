@@ -1,0 +1,6 @@
+plan,angles,alpha,objective,recorded,obj_rel_diff,max_rel_violation,worst_check,rect_V50,bladder_V30,D95_PTV68,D95_PTV56,dvc_n_over,dvc_allowed,dvc_V50_tol,status,notes
+results/improve/dvc3/plan_B_a1211.npz,90 126 172 190 240,0.12111990361716372,47.0854320944,,,6.769e-13,PTV_68<=74.8,0.126598,0.388443,68.4424,57.9104,199,199,0.121120,PASS,no recorded objective found
+results/improve/dvc3/plan_B_a1250.npz,90 126 172 190 240,0.125,42.8772716083,,,3.846e-07,PTV_56>=56,0.129641,0.340647,68.5156,57.6751,205,205,0.124772,PASS,no recorded objective found
+results/improve/dvc3/plan_B_a1275.npz,90 126 172 190 240,0.1275,42.5143352191,,,9.627e-09,PTV_56>=56,0.130858,0.336939,68.5180,57.6106,209,209,0.127206,PASS,no recorded objective found
+results/improve/dvc3/plan_B_a1300.npz,90 126 172 190 240,0.13,42.0495142269,,,1.133e-12,PTV_56>=56,0.133293,0.327977,68.4981,57.5880,213,213,0.129641,PASS,no recorded objective found
+results/improve/dvc3/plan_B_a1350.npz,90 126 172 190 240,0.135,41.6437517452,,,1.215e-09,PTV_56<=74.8,0.136336,0.321899,68.5648,57.5291,221,221,0.134510,PASS,no recorded objective found

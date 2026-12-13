@@ -1,0 +1,18 @@
+plan,angles,alpha,objective,recorded,obj_rel_diff,max_rel_violation,worst_check,rect_V50,bladder_V30,D95_PTV68,D95_PTV56,dvc_n_over,dvc_allowed,dvc_V50_tol,status,notes
+results/easy_solution.npz,0 72 144 216 288,,52.5344163387,52.5344000000,3.11e-07,1.951e-12,PTV_68<=74.8,0.186853,0.519778,68.6075,57.1747,,,,PASS,
+results/enum/best_K3.npz,72 180 288,,63.1642364670,63.1642364670,0.00e+00,2.056e-11,Bladder<=74.8,0.364577,0.417903,68.4987,57.0803,,,,PASS,
+results/enum/best_K4.npz,108 144 180 252,,55.2976092388,55.2976092388,0.00e+00,3.562e-10,PTV_56>=56,0.184419,0.556448,68.5515,57.0969,,,,PASS,
+results/enum/best_K5.npz,108 144 180 216 252,,47.2049942813,47.2049942813,0.00e+00,7.269e-12,PTV_56<=74.8,0.141814,0.501648,68.4465,56.7828,,,,PASS,
+results/enum/best_K6.npz,72 108 144 180 216 252,,44.0657043660,44.0657043660,1.61e-16,1.174e-09,PTV_56<=74.8,0.128424,0.426143,68.4944,56.8926,,,,PASS,
+results/improve/cert18/best_K4.npz,54 126 180 270,,49.2625930992,49.2625930992,0.00e+00,1.763e-11,PTV_68<=74.8,0.177724,0.361042,68.6373,57.2390,,,,PASS,
+results/improve/fine2/best_K3.npz,86 186 272,,60.1806085158,60.1806085158,0.00e+00,3.162e-10,BODY<=74.8,0.279976,0.414813,68.5223,56.8747,,,,PASS,
+results/improve/fine2/best_K4.npz,62 122 174 270,,47.7167800447,47.7167800447,5.96e-16,5.118e-12,PTV_68<=74.8,0.169203,0.355892,68.7349,57.3461,,,,PASS,
+results/improve/fine2/best_K5.npz,90 126 172 190 240,,41.6321678604,41.6321678604,8.53e-16,1.993e-11,BODY<=74.8,0.137553,0.320045,68.5452,57.6417,,,,PASS,
+results/improve/fine2/best_K6.npz,84 130 172 192 238 288,,37.7359284471,37.7359000000,7.54e-07,1.252e-11,PTV_68>=68,0.127206,0.284714,68.5428,57.3936,,,,PASS,
+results/improve/dvc2/plan_A_a128.npz,108 144 180 216 252,0.1275,48.8644097825,48.8644097825,0.00e+00,3.917e-11,BODY<=74.8,0.129641,0.518026,68.3929,56.9933,209,209,0.127206,PASS,angles from built-in dvc2 map plan_A; alpha from sweep_A.json
+results/improve/dvc2/plan_A_a130.npz,108 144 180 216 252,0.13,47.9907552957,47.9907552957,1.48e-16,7.373e-10,BODY<=74.8,0.134510,0.499073,68.4782,56.8810,213,213,0.129641,PASS,angles from built-in dvc2 map plan_A; alpha from sweep_A.json
+results/improve/dvc2/plan_A_a135.npz,108 144 180 216 252,0.135,47.5899152705,47.5899152705,0.00e+00,3.021e-11,BODY<=74.8,0.137553,0.500309,68.4463,56.8920,221,221,0.134510,PASS,angles from built-in dvc2 map plan_A; alpha from sweep_A.json
+results/improve/dvc2/plan_A_a140.npz,108 144 180 216 252,0.14,47.2064265871,47.2064265871,0.00e+00,2.159e-10,PTV_56>=56,0.139988,0.501751,68.4495,56.7680,230,230,0.139988,PASS,angles from built-in dvc2 map plan_A; alpha from sweep_A.json
+results/improve/dvc2/plan_B_a128.npz,90 126 172 190 240,0.1275,42.6117127205,42.6117127205,0.00e+00,1.249e-11,BODY<=74.8,0.130858,0.335187,68.5061,57.6641,209,209,0.127206,PASS,angles from built-in dvc2 map plan_B; alpha from sweep_B.json
+results/improve/dvc2/plan_B_a130.npz,90 126 172 190 240,0.13,42.0495142269,42.0495142269,0.00e+00,3.008e-12,BODY<=74.8,0.134510,0.327977,68.4981,57.5880,213,213,0.129641,PASS,angles from built-in dvc2 map plan_B; alpha from sweep_B.json
+results/improve/dvc2/plan_B_a135.npz,90 126 172 190 240,0.135,41.6437517457,41.6437517457,0.00e+00,8.708e-11,BODY<=74.8,0.136945,0.321899,68.5648,57.5291,221,221,0.134510,PASS,angles from built-in dvc2 map plan_B; alpha from sweep_B.json
